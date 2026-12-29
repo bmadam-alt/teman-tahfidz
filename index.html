@@ -306,8 +306,8 @@ pre.lic{white-space:pre-wrap;font-size:11px;line-height:1.5;background:var(--bg)
 .mushaf.zooming .hl{color:var(--ink)}
 .node.part b{width:58px;height:58px;font-size:20px}
 .juzmark{align-self:stretch;text-align:center;font-size:13px;font-weight:700;color:var(--grape);border-top:2px dashed var(--line);padding-top:12px;margin-top:4px}
-.jgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
-.jgrid button{aspect-ratio:1;border-radius:9px;border:2px solid var(--line);font-size:12px;font-weight:600;background:linear-gradient(to top,var(--gold) calc(var(--p)*1%),var(--card) 0)}
+.jgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:14px} /* minmax(0,…): kolom boleh menyempit, supaya 10 kotak selalu muat di dalam kartu */
+.jgrid button{aspect-ratio:1;min-width:0;padding:0;overflow:hidden;border-radius:9px;border:2px solid var(--line);font-size:12px;font-weight:600;background:linear-gradient(to top,var(--gold) calc(var(--p)*1%),var(--card) 0)}
 .jgrid button.on{border-color:var(--green-d)}
 .jopen{padding:0 0 6px 48px}
 .jopen button{padding:9px 4px;border-bottom:1px dashed var(--line)}
@@ -1216,10 +1216,12 @@ function viewSurah() {
   const f = V.filter.toLowerCase();
   const seg = `${backRow('Surah dan juz', 'tab', 'home', 'Kembali')}<div class="seg" style="margin-bottom:14px"><button data-a="mode" data-v="surah" class="${V.mode === 'juz' ? '' : 'on'}">Per surah</button><button data-a="mode" data-v="juz" class="${V.mode === 'juz' ? 'on' : ''}">Per juz</button></div>`;
   if (V.mode === 'juz') return seg + viewJuz();
+  const saved = Object.keys(S.offline || {}).filter(n => S.offline[n]).length; // surah yang audionya tersimpan di perangkat ini
   return `${seg}<input class="search" placeholder="Cari surah…" value="${esc(V.filter)}" data-i="filter">
+  <p class="small mute" style="margin:0 0 8px">🔊 = audio tersimpan untuk offline · ${saved ? `${saved} dari 114 surah` : 'belum ada surah yang disimpan'}</p>
   <div class="slist">${ORDER.filter(n => !f || NAMES[n - 1].toLowerCase().replace(/'/g, '').includes(f.replace(/'/g, '')) || String(n) === f).map(n => {
     const p = S.surah[n] || {}, done = p.total && p.done >= p.total;
-    return `<button data-a="pick" data-v="${n}"><span class="num">${n}</span><span class="grow"><b>${esc(NAMES[n - 1])}</b>${n === S.cur ? ' <span class="tag" style="margin:0 0 0 4px">Sedang dipelajari</span>' : ''}<span class="small mute" style="display:block">${AYAT[n - 1]} ayat · ${juzLabel(n)}${p.total ? ` · ${p.done}/${p.total} pelajaran` : ''}</span></span><span>${done ? '✅' : '›'}</span></button>`;
+    return `<button data-a="pick" data-v="${n}"><span class="num">${n}</span><span class="grow"><b>${esc(NAMES[n - 1])}</b>${n === S.cur ? ' <span class="tag" style="margin:0 0 0 4px">Sedang dipelajari</span>' : ''}<span class="small mute" style="display:block">${AYAT[n - 1]} ayat · ${juzLabel(n)}${p.total ? ` · ${p.done}/${p.total} pelajaran` : ''}${(S.offline || {})[n] ? ' · <span title="Audio tersimpan untuk offline" aria-label="Audio tersimpan untuk offline">🔊</span>' : ''}</span></span><span>${done ? '✅' : '›'}</span></button>`;
   }).join('')}</div>`;
 }
 function viewJuz() {
@@ -1234,7 +1236,7 @@ function viewJuz() {
     h += `<button data-a="juz" data-v="${k}" id="juz${k}"><span class="num">${k}</span><span class="grow"><b>Juz ${k}</b><span class="small mute" style="display:block">${nm(a)} ${a.from} – ${nm(b)} ${b.to}</span><span class="bar gold" style="display:block;margin-top:6px"><i style="width:${100 * j.done / j.total}%"></i></span></span><span class="small mute">${j.done}/${j.total}</span><span>${open ? '⌄' : '›'}</span></button>`;
     if (open) h += `<div class="jopen">${rs.slice().reverse().map(r => {
       const tot = r.to - r.from + 1, got = memIn(r.s, r.from, r.to), whole = r.from === 1 && r.to === AYAT[r.s - 1];
-      return `<button data-a="pick" data-v="${r.s}"><span class="grow"><b>${nm(r)}</b><span class="small mute" style="display:block">${whole ? `${tot} ayat` : `Ayat ${r.from}–${r.to}`}</span></span><span class="small mute">${got >= tot ? '✅' : `${got}/${tot}`}</span></button>`;
+      return `<button data-a="pick" data-v="${r.s}"><span class="grow"><b>${nm(r)}</b><span class="small mute" style="display:block">${whole ? `${tot} ayat` : `Ayat ${r.from}–${r.to}`}${(S.offline || {})[r.s] ? ' · <span title="Audio tersimpan untuk offline" aria-label="Audio tersimpan untuk offline">🔊</span>' : ''}</span></span><span class="small mute">${got >= tot ? '✅' : `${got}/${tot}`}</span></button>`;
     }).join('')}</div>`;
   }
   return h + '</div>';
