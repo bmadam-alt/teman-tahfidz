@@ -330,6 +330,12 @@ nav .qafi .qd{animation:none}
 .chip{transition:transform .08s}.chip:active{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40}
+/* Sorotan di halaman mushaf. Kotak huruf fon mushaf jauh lebih tinggi daripada jarak antarbaris, jadi latar penuh
+   menutupi baris di atas dan di bawahnya. Sorotan digambar sebagai pita yang sedikit lebih pendek dari satu baris, di tengah. */
+.mushaf.qcf .hl,.mushaf.qcf.tsm .tw.ok,.mushaf.qcf.tsm .tw.miss,.mushaf.qcf.tsm.hide .tw.p.cue{background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:100% 1.34em;padding:0;box-shadow:none;border-radius:0}
+.mushaf.qcf .hl,.mushaf.qcf.tsm.hide .tw.p.cue{background-image:linear-gradient(var(--gold-l),var(--gold-l))}
+.mushaf.qcf.tsm .tw.ok{background-image:linear-gradient(#c9f2df,#c9f2df)}
+.mushaf.qcf.tsm .tw.miss{background-image:linear-gradient(#ffc9c9,#ffc9c9 calc(100% - 4px),#e03131 calc(100% - 4px))}
 </style>
 </head>
 <body>
