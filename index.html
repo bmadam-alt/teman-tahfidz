@@ -359,7 +359,7 @@ const QUIZ = [
   ['listen', '🎧', 'Tebak suara', 'Kenali ayat yang terdengar'],
   ['mirip', '🪞', 'Ayat mirip', 'Bedakan ayat yang serupa'],
   ['sambung', '🎙️', 'Sambung suara', 'Dengar satu ayat, lalu lanjutkan dengan bacaanmu'],
-  ['mix', '🎲', 'Campuran', 'Semua jenis soal, acak'],
+  ['mix', '⭐', 'Campuran', 'Semua jenis soal, acak'],
 ];
 const KEY = 'hafizku:v1';
 // Identitas pengembang untuk halaman "Tentang aplikasi". Yang dikosongkan tampil sebagai "Belum diisi".
@@ -560,7 +560,7 @@ function quests() {
   return [
     { ico: '🎯', name: `Raih ${S.goal} XP hari ini`, v: d.xp, max: S.goal },
     { ico: '📗', name: 'Selesaikan 2 pelajaran', v: d.lessons, max: 2 },
-    { ico: '🔁', name: 'Murajaah 1 sesi', v: d.reviews, max: 1 },
+    { ico: '🔁', name: "Murajaah atau Tasmi' 1 sesi", v: d.reviews, max: 1 }, // sesi Murajaah, atau satu halaman Tasmi' yang minimal separuhnya cocok
   ];
 }
 
@@ -1537,7 +1537,11 @@ function tasmiFinish(t) {
   (S.setor = S.setor || {})[t.s ? `s${t.s}:${p}` : `p${p}`] = { ok: t.ok, n: t.E.length, miss: t.st.filter(x => x === 'miss').length, d: dkey() };
   // XP sebanding dengan jumlah kata yang cocok, dan hanya bila setidaknya separuh bagian ini terbaca
   t.xp = t.E.length && t.ok / t.E.length >= .5 ? Math.max(3, Math.min(15, Math.round(t.ok / 10))) : 0;
-  if (t.xp) { S.xp += t.xp; dayRec().xp += t.xp; }
+  if (t.xp) {
+    S.xp += t.xp; dayRec().xp += t.xp;
+    // Setoran Tasmi' juga murajaah: dihitung satu sesi per kali duduk (bukan per halaman, dan tidak dobel bila diulang).
+    if (!t.counted) { t.counted = true; S.reviews = (S.reviews || 0) + 1; const d = dayRec(); d.reviews = (d.reviews || 0) + 1; }
+  }
   // catatan kesalahan: ayat yang ada kata terlewat dicatat; ayat yang kini terbaca utuh dihapus dari catatan
   const per = {}; t.E.forEach((e, i) => { const r = per[e.key] = per[e.key] || { miss: 0, ok: 0, n: 0 }; r.n++; if (t.st[i] === 'miss') r.miss++; else if (t.st[i] === 'ok') r.ok++; });
   for (const k in per) { const [s, a] = k.split(':').map(Number); if (per[k].miss) noteMiss(s, a, per[k].miss); else if (per[k].ok === per[k].n) healMiss(s, a, true); }
