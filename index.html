@@ -1150,6 +1150,8 @@ function renderOnboard() {
     <div style="display:flex;justify-content:center">${qafi('cheer', 150, 'jump')}</div>
     <h1 class="center">Teman Tahfidz</h1>
     <p class="center mute">Assalamu'alaikum, aku <b>Qafi</b>! Kita hafal Al-Qur'an sedikit demi sedikit, setiap hari. Dengar, susun, sambung, lalu setor hafalanmu.</p>
+    <div class="card"><h3>Siapa namamu?</h3><p class="small mute" style="margin:2px 0 8px">Dipakai sebagai nama profil di perangkat ini. Bisa diganti nanti di Profil.</p>
+      <input class="search" style="margin:0" id="obname" data-i="obname" maxlength="24" placeholder="Nama panggilan" autocomplete="given-name" enterkeyhint="done" aria-label="Nama" value="${esc(V.obName !== undefined ? V.obName : curProfile().name === 'Saya' ? '' : curProfile().name)}"></div>
     <div class="card"><h3>Target harianmu</h3><p class="small mute">Bisa diubah kapan saja di Profil.</p>
       <div class="seg">${[[15, 'Santai', '±1 pelajaran'], [30, 'Rutin', '±2 pelajaran'], [60, 'Serius', '±4 pelajaran']].map(([g, n, d]) => `<button data-a="goal" data-v="${g}" class="${S.goal === g ? 'on' : ''}">${n}<br><span class="small mute">${d}</span></button>`).join('')}</div>
     </div>
@@ -2028,7 +2030,11 @@ const A = {
   about: el => { V.about = el.dataset.v !== '0'; render(); scrollTo(0, 0); },
   tab: el => { mPause(); V.about = false; if (V.tab === 'home' && el.dataset.v === 'home') V.home = null; /* ketuk Belajar saat sudah di Belajar = ke halaman depan */ V.tab = el.dataset.v; if (V.tab === 'home') homeErr = null; render(); scrollTo(0, 0); },
   goal: el => { S.goal = +el.dataset.v; save(); render(); },
-  start: () => { S.onboard = true; save(); render(); },
+  start: () => { // layar pembuka: nama wajib diisi, dan langsung menjadi nama profil ini
+    const el = $('#obname'), nm = ((el ? el.value : V.obName) || '').trim().slice(0, 24).trim();
+    if (!nm) { toast('Isi namamu dulu, ya'); if (el) el.focus(); return; }
+    curProfile().name = nm; saveP(); delete V.obName; S.onboard = true; save(); render();
+  },
   retry: () => { homeErr = null; render(); },
   mode: el => { V.mode = el.dataset.v; render(); },
   open: el => { V.home = el.dataset.v; render(); scrollTo(0, 0); },      // dari halaman depan ke Pemula / Menengah / Murotal
@@ -2178,6 +2184,7 @@ document.addEventListener('input', e => {
   // pilihan tingkat Menengah cukup dicatat, tanpa menggambar ulang, supaya fokus ketikan tidak hilang
   if (e.target.dataset.i === 'tpage') { V.tp = clampPg(+e.target.value); return; }
   if (e.target.dataset.i === 'tsurah') { V.ts = +e.target.value; return; }
+  if (e.target.dataset.i === 'obname') { V.obName = e.target.value; return; } // disimpan supaya tidak hilang saat memilih target harian
   if (e.target.dataset.i === 'oldpick') { if (oldValid(e.target.value)) V.op = e.target.value; return; }
   if (e.target.dataset.i === 'mra' || e.target.dataset.i === 'mrb') { // batas rentang ulang di Murotal
     if (M && mem[M.s]) { const v = Math.max(1, Math.min(mem[M.s].ay.length, Math.round(+e.target.value) || 1)); M[e.target.dataset.i === 'mra' ? 'ra' : 'rb'] = v; M.loopLeft = mLoop(); const st = $('#mstat'); if (st) st.innerHTML = mStatHtml(); }
