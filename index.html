@@ -1611,8 +1611,8 @@ function pageCard() {
     ${!all.length ? `<p class="small" style="margin:0 0 10px">Belum ada halaman yang disetor.</p>`
       : due.length ? due.slice(0, 6).map(x => `<div class="quest"><div class="grow"><b>Halaman ${x.p}</b><div class="small mute">Juz ${juzOfPage(x.p)} · terakhir ${x.ok}/${x.n} kata (${x.d})</div></div><button class="btn mini" data-a="tpage" data-v="${x.p}">Setor</button></div>`).join('') + (due.length > 6 ? `<p class="small mute" style="margin:6px 0 0">dan ${due.length - 6} halaman lagi</p>` : '')
       : `<p class="small" style="margin:0 0 10px">Tidak ada halaman yang jatuh tempo. Berikutnya: halaman ${all[0].p} pada ${all[0].due}.</p>`}
-    <p class="small mute" style="margin:12px 0 6px">Murajaah satu juz, mulai dari halaman yang paling lama tidak disetor</p>
-    <select class="search" data-i="rjuz" aria-label="Pilih juz">${JUZ.map((_, k) => `<option value="${k + 1}" ${rj === k + 1 ? 'selected' : ''}>Juz ${k + 1} (${setorIn(k + 1)}/${juzPages(k + 1).length} halaman pernah disetor)</option>`).join('')}</select>
+    <p class="small mute" style="margin:12px 0 6px">Murajaah satu juz, mulai dari halaman yang paling lama tidak disetor. Angka di daftar: halaman yang pernah disetor dari seluruh halaman juz itu.</p>
+    <select class="search" data-i="rjuz" aria-label="Pilih juz">${JUZ.map((_, k) => `<option value="${k + 1}" ${rj === k + 1 ? 'selected' : ''}>Juz ${k + 1} · ${setorIn(k + 1)}/${juzPages(k + 1).length} hal.</option>`).join('')}</select>
     <button class="btn ghost" data-a="rjuz">Mulai murajaah juz</button></div>`;
 }
 function viewMid() {
@@ -1627,8 +1627,8 @@ function viewMid() {
   <div class="card"><h3>Setoran per surah</h3><p class="small mute" style="margin:4px 0 10px">Surah dibaca halaman demi halaman.</p>
     <select class="search" data-i="tsurah" aria-label="Pilih surah">${NAMES.map((nm, i) => `<option value="${i + 1}" ${V.ts === i + 1 ? 'selected' : ''}>${i + 1}. ${esc(nm)} (${AYAT[i]} ayat)</option>`).join('')}</select>
     <button class="btn" data-a="tstart" data-v="surah">Mulai setoran surah</button></div>
-  <div class="card" id="oldcard"><h3>Tandai hafalan lama</h3><p class="small mute" style="margin:4px 0 10px">Sudah hafal sebelum memakai aplikasi ini? Pilih juz atau surahnya, lalu buktikan lewat satu Tasmi': aplikasi memilih satu halaman secara acak, teksnya ditutup, dan hafalan ditandai bila minimal ${Math.round(100 * PROOF_MIN)}% kata cocok.</p>
-    <select class="search" data-i="oldpick" aria-label="Pilih juz atau surah"><optgroup label="Per juz">${JUZ.map((_, k) => `<option value="j${k + 1}" ${V.op === 'j' + (k + 1) ? 'selected' : ''}>Juz ${k + 1}${oldDone('j' + (k + 1)) ? ' ✓ sudah tercatat' : ''}</option>`).join('')}</optgroup><optgroup label="Per surah">${NAMES.map((nm, i) => `<option value="s${i + 1}" ${V.op === 's' + (i + 1) ? 'selected' : ''}>${i + 1}. ${esc(nm)}${oldDone('s' + (i + 1)) ? ' ✓ sudah tercatat' : ''}</option>`).join('')}</optgroup></select>
+  <div class="card" id="oldcard"><h3>Tandai hafalan lama</h3><p class="small mute" style="margin:4px 0 10px">Sudah hafal sebelum memakai aplikasi ini? Pilih juz atau surahnya, lalu buktikan lewat satu Tasmi': aplikasi memilih satu halaman secara acak, teksnya ditutup, dan hafalan ditandai bila minimal ${Math.round(100 * PROOF_MIN)}% kata cocok. Tanda ✓ di daftar berarti sudah tercatat hafal.</p>
+    <select class="search" data-i="oldpick" aria-label="Pilih juz atau surah"><optgroup label="Per juz">${JUZ.map((_, k) => `<option value="j${k + 1}" ${V.op === 'j' + (k + 1) ? 'selected' : ''}>Juz ${k + 1}${oldDone('j' + (k + 1)) ? ' ✓' : ''}</option>`).join('')}</optgroup><optgroup label="Per surah">${NAMES.map((nm, i) => `<option value="s${i + 1}" ${V.op === 's' + (i + 1) ? 'selected' : ''}>${i + 1}. ${esc(nm)}${oldDone('s' + (i + 1)) ? ' ✓' : ''}</option>`).join('')}</optgroup></select>
     <button class="btn gold" data-a="oldstart">Mulai Tasmi' bukti</button></div>
   ${missCard()}
   ${hist.length ? `<div class="card"><h3 style="margin-bottom:6px">Setoran terakhir</h3>${hist.map(([k, r]) => `<div class="quest"><div class="grow"><b>${esc(label(k))}</b><div class="small mute">${r.d}</div></div><span class="small mute">${r.ok}/${r.n} kata</span></div>`).join('')}</div>` : ''}`;
