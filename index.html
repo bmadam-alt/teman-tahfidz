@@ -1147,13 +1147,16 @@ function render() {
 }
 function renderOnboard() {
   app.innerHTML = `<main style="display:flex;flex-direction:column;justify-content:center;min-height:100vh;gap:8px">
-    <div style="display:flex;justify-content:center">${qafi('cheer', 150, 'jump')}</div>
+    <div style="display:flex;justify-content:center">${qafi('cheer', 96, 'jump')}</div>
     <h1 class="center">Teman Tahfidz</h1>
     <p class="center mute">Assalamu'alaikum, aku <b>Qafi</b>! Kita hafal Al-Qur'an sedikit demi sedikit, setiap hari. Dengar, susun, sambung, lalu setor hafalanmu.</p>
-    <div class="card"><h3>Siapa namamu?</h3><p class="small mute" style="margin:2px 0 8px">Dipakai sebagai nama profil di perangkat ini. Bisa diganti nanti di Profil.</p>
+    <div class="card"><h3 style="margin-bottom:8px">Siapa namamu?</h3>
       <input class="search" style="margin:0" id="obname" data-i="obname" maxlength="24" placeholder="Nama panggilan" autocomplete="given-name" enterkeyhint="done" aria-label="Nama" value="${esc(V.obName !== undefined ? V.obName : curProfile().name === 'Saya' ? '' : curProfile().name)}"></div>
-    <div class="card"><h3>Target harianmu</h3><p class="small mute">Bisa diubah kapan saja di Profil.</p>
+    <div class="card"><h3 style="margin-bottom:8px">Target harianmu</h3>
       <div class="seg">${[[15, 'Santai', '±1 pelajaran'], [30, 'Rutin', '±2 pelajaran'], [60, 'Serius', '±4 pelajaran']].map(([g, n, d]) => `<button data-a="goal" data-v="${g}" class="${S.goal === g ? 'on' : ''}">${n}<br><span class="small mute">${d}</span></button>`).join('')}</div>
+    </div>
+    <div class="card"><div style="display:flex;align-items:center;gap:10px"><h3 style="flex:1;margin:0">Sudah punya hafalan?</h3>
+      <div class="seg" style="flex:0 0 124px;margin:0"><button data-a="obold" data-v="0" class="${V.obOld ? '' : 'on'}">Belum</button><button data-a="obold" data-v="1" class="${V.obOld ? 'on' : ''}">Sudah</button></div></div>${V.obOld ? `<p class="small mute" style="margin:8px 0 0">Setelah ini kamu menandainya lewat satu Tasmi'.</p>` : ''}
     </div>
     <button class="btn" data-a="start">Bismillah, mulai</button>
   </main>`;
@@ -2033,8 +2036,11 @@ const A = {
   start: () => { // layar pembuka: nama wajib diisi, dan langsung menjadi nama profil ini
     const el = $('#obname'), nm = ((el ? el.value : V.obName) || '').trim().slice(0, 24).trim();
     if (!nm) { toast('Isi namamu dulu, ya'); if (el) el.focus(); return; }
-    curProfile().name = nm; saveP(); delete V.obName; S.onboard = true; save(); render();
+    const old = V.obOld;
+    curProfile().name = nm; saveP(); delete V.obName; delete V.obOld; S.onboard = true; save();
+    if (old) A.oldgo(); else render(); // yang sudah punya hafalan langsung dibawa ke kartu "Tandai hafalan lama"
   },
+  obold: el => { const n = $('#obname'); if (n) V.obName = n.value; V.obOld = el.dataset.v === '1'; render(); },
   retry: () => { homeErr = null; render(); },
   mode: el => { V.mode = el.dataset.v; render(); },
   open: el => { V.home = el.dataset.v; render(); scrollTo(0, 0); },      // dari halaman depan ke Pemula / Menengah / Murotal
