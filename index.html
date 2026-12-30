@@ -317,6 +317,7 @@ nav em{display:grid;place-items:center;height:28px}
 nav .qafi .qd{animation:none}
 .buddy{display:flex;align-items:flex-end;gap:10px;margin-bottom:14px}
 .bubble{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:500;box-shadow:0 4px 0 var(--line);margin-bottom:14px}
+.bubble.go{display:block;text-align:left;font:inherit;font-weight:500;color:inherit;padding-right:30px;cursor:pointer}.bubble.go:active{transform:translateY(2px)}.bgo{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1;color:var(--green-d)}
 .bubble:before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
 .fbrow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .fbrow .fbt{margin:0;flex:1}
@@ -1255,7 +1256,7 @@ function viewLanding() {
     ['menengah', '🎤', "Tasmi'", 'Memperdengarkan hafalan per halaman atau surah', last ? `Setoran terakhir: ${last[1].ok}/${last[1].n} kata cocok` : `Mulai dari halaman ${S.tPage || 582}`],
     ['murotal', '🎧', 'Murotal', 'Dengarkan bacaan sambil mengikuti mushaf', NAMES[(S.mSurah || S.cur) - 1]],
   ];
-  return `<div class="land"><div class="buddy" style="margin:0">${qafi(mood, 76, 'sway')}<div class="bubble" style="margin-bottom:8px"><span class="small mute" style="display:block">Profil: <b style="color:var(--green-d)">${esc(curProfile().name)}</b> (${rank().name})</span>${esc(msg)}</div></div>
+  return `<div class="land"><div class="buddy" style="margin:0">${qafi(mood, 76, 'sway')}<button class="bubble go" data-a="todo" style="margin-bottom:8px" aria-label="${esc(msg)} Ketuk untuk mengerjakannya"><span class="small mute" style="display:block">Profil: <b style="color:var(--green-d)">${esc(curProfile().name)}</b> (${rank().name})</span>${esc(msg)}<span class="bgo" aria-hidden="true">›</span></button></div>
     ${cards.map(([id, ico, nm, d, chip]) => `<button class="lcard ${id}" data-a="open" data-v="${id}">${id === 'pemula' && due ? `<span class="lbadge" title="${due} hafalan perlu murajaah">${due}</span>` : ''}<span class="lico">${klasik() ? lineIco(id, 26) : ico}</span><span class="grow"><span class="lt">${nm}</span><span class="ld">${d}</span><span class="lchip">${esc(chip)}</span></span><span class="lgo">›</span></button>`).join('')}</div>`;
 }
 function viewHome() {
@@ -2192,6 +2193,14 @@ const A = {
   obold: el => { const n = $('#obname'); if (n) V.obName = n.value; V.obOld = el.dataset.v === '1'; render(); },
   retry: () => { homeErr = null; render(); },
   mode: el => { V.mode = el.dataset.v; render(); },
+  // Balon sapaan di halaman depan: ketuk = langsung ke hal yang perlu atau bisa dikerjakan sekarang.
+  // Ada hafalan jatuh tempo → Murajaah. Kalau tidak → Ziyadah, digulir ke pelajaran berikutnya.
+  todo: () => {
+    if (dueList().length) { V.tab = 'review'; render(); scrollTo(0, 0); return; }
+    V.tab = 'home'; V.home = 'pemula'; render(); scrollTo(0, 0);
+    let n = 0; const seek = () => { if (V.tab !== 'home' || V.home !== 'pemula' || L) return; const nd = $('.node.now') || $('[data-a="nextsurah"]'); if (nd) nd.scrollIntoView({ block: 'center', behavior: 'smooth' }); else if (++n < 20) setTimeout(seek, 250); }; // surahnya mungkin masih dimuat
+    seek();
+  },
   open: el => { V.home = el.dataset.v; render(); scrollTo(0, 0); },      // dari halaman depan ke Pemula / Menengah / Murotal
   home: () => { mPause(); V.about = false; V.tab = 'home'; V.home = null; homeErr = null; render(); scrollTo(0, 0); }, // ke halaman depan, dari tab mana pun
   // Dari tengah pelajaran atau setoran: sesi dihentikan dulu. Pelajaran meminta konfirmasi karena kemajuan sesinya hilang.
