@@ -6,7 +6,7 @@
 <!-- Pagar pengaman: halaman hanya boleh memuat kode dan data dari alamat yang memang dipakai aplikasi ini.
      Bila kelak menambah sumber baru (API, fon, audio), alamatnya harus ditambahkan di sini. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://tilawa.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://quran.com; img-src 'self' data: blob:; media-src 'self' blob: https://everyayah.com; connect-src 'self' blob: data: https://api.alquran.cloud https://api.quran.com https://quran.com https://everyayah.com https://cdn.jsdelivr.net https://tilawa.dev https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#14b8a6">
+<meta name="theme-color" content="#0b3d2e">
 <title>Teman Tahfidz — Hafal Al-Qur'an sedikit demi sedikit</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="Teman Tahfidz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#fff9ec; --card:#ffffff; --ink:#22313f; --mute:#7b8794; --line:#eadfca;
@@ -354,20 +354,21 @@ nav .qafi .qd{animation:none}
    Semua aturan di bawah diawali body.klasik, jadi tema Ceria tidak berubah sama sekali. */
 :root{--qa:#0d8f81;--qb:#14b8a6;--qc:#ffc233}
 body.klasik{
-  --bg:#f7f1e1;--card:#fffdf6;--ink:#1a2340;--mute:#6c7285;--line:#dccd9f;
-  --green:#1e3a6e;--green-d:#14274d;--green-l:#e3e8f3;
+  --k0:#0c1630;--k1:#14274d;--k2:#1e3a6e;--k3:#101d3d;--ki:#1a2340; /* warna dasar tema; versi hijau cukup mengganti lima nilai ini */
+  --bg:#f7f1e1;--card:#fffdf6;--ink:var(--ki);--mute:#6c7285;--line:#dccd9f;
+  --green:var(--k2);--green-d:var(--k1);--green-l:#e3e8f3;
   --gold:#c9a227;--gold-d:#9a7a14;--gold-l:#f4e9c4;
   --red:#b3261e;--red-l:#f6dcd8;--sky:#2f5aa8;--coral:#b8912a;--grape:#8a6d1a;
-  --qa:#0f1f40;--qb:#1e3a6e;--qc:#c9a227;
+  --qa:var(--k3);--qb:var(--k2);--qc:#c9a227;
   --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c9a227' stroke-width='2.5'%3E%3Cpath d='M50 8 62.3 20.3H79.7V37.7L92 50 79.7 62.3V79.7H62.3L50 92 37.7 79.7H20.3V62.3L8 50 20.3 37.7V20.3H37.7Z'/%3E%3Ccircle cx='50' cy='50' r='15'/%3E%3C/svg%3E");
   --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c9a227' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M50 14 60.5 24.5H75.5V39.5L86 50 75.5 60.5V75.5H60.5L50 86 39.5 75.5H24.5V60.5L14 50 24.5 39.5V24.5H39.5ZM50 0V14M50 86V100M0 50H14M86 50H100'/%3E%3C/svg%3E");
   --oct:polygon(50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%,100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%);
-  background:#0c1630;font-family:"Lora",Georgia,"Times New Roman",serif}
+  background:var(--k0);font-family:"Lora",Georgia,"Times New Roman",serif}
 body.klasik #app{background:var(--bg) var(--pat) 0 0/46px 46px}
 body.klasik h1,body.klasik h2,body.klasik h3{letter-spacing:0;font-weight:600}
 /* bilah atas: biru tua dengan garis emas */
-body.klasik .top{--bg:#14274d;--card:transparent;--ink:#f4ecd6;--mute:#c9c2ab;--line:rgba(201,162,39,.6);--green-d:#e7cf7a;--green-l:rgba(201,162,39,.35);--qa:#9a7a14;--qb:#c9a227;--qc:#f4ecd6;
-  color:var(--ink);border-bottom:2px solid var(--gold);box-shadow:0 3px 0 #0c1630,0 4px 0 var(--gold)}
+body.klasik .top{--bg:var(--k1);--card:transparent;--ink:#f4ecd6;--mute:#c9c2ab;--line:rgba(201,162,39,.6);--green-d:#e7cf7a;--green-l:rgba(201,162,39,.35);--qa:#9a7a14;--qb:#c9a227;--qc:#f4ecd6;
+  color:var(--ink);border-bottom:2px solid var(--gold);box-shadow:0 3px 0 var(--k0),0 4px 0 var(--gold)}
 body.klasik .brand{letter-spacing:.03em;font-weight:600}
 body.klasik .ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
 /* permukaan datar: tanpa bayangan tebal, garis tipis, sudut lebih tegas */
@@ -379,11 +380,11 @@ body.klasik .card:not(.mhead2):not(.mplayer):not(.hero){outline:1px solid var(--
 body.klasik .btn{border:1px solid var(--gold-d);font-weight:600;letter-spacing:.02em}
 body.klasik .btn:active,body.klasik .lcard:active,body.klasik .play:active,body.klasik .qg:active{transform:none;opacity:.85;box-shadow:none}
 body.klasik .btn.ghost{border-color:var(--line)}
-body.klasik .btn.gold{color:#1a2340}
+body.klasik .btn.gold{color:var(--ki)}
 body.klasik .btn[disabled]{border-color:var(--line)}
 body.klasik .tag{letter-spacing:.08em;font-weight:600}
 body.klasik .q{font-weight:600}
-body.klasik .toast{background:#14274d;border:1px solid var(--gold)}
+body.klasik .toast{background:var(--k1);border:1px solid var(--gold)}
 body.klasik .conf{display:none}
 body.klasik .qafi,body.klasik .qafi .qd{animation:none!important} /* Qafi tetap ada, tetapi tenang */
 svg.li{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block;flex:none} /* ikon garis pengganti emoji */
@@ -395,7 +396,7 @@ body.klasik .badge em svg.li,body.klasik .qi svg.li{display:block;margin:0 auto 
 body.klasik .lfoot.ok{background:#e2f0e6}body.klasik .ok .fbt{color:#1f6b47}
 body.klasik .opt.good{border-color:#2e7d5b;background:#e2f0e6}
 /* kartu surah dan kartu halaman depan: biru tua, bingkai emas, bintang delapan di sudut */
-body.klasik .hero,body.klasik .lcard{background:linear-gradient(135deg,#101d3d,#1e3a6e);border:1px solid var(--gold);color:#f4ecd6}
+body.klasik .hero,body.klasik .lcard{background:linear-gradient(135deg,var(--k3),var(--k2));border:1px solid var(--gold);color:#f4ecd6}
 body.klasik .lcard{border-radius:8px;box-shadow:0 2px 8px rgba(12,22,48,.25);outline:1px solid rgba(201,162,39,.45);outline-offset:-6px}
 body.klasik .hero:after,body.klasik .lcard:after{border:0;border-radius:0;transform:none;background:var(--star) center/contain no-repeat;opacity:.16;right:-34px;top:-34px;width:128px;height:128px}
 body.klasik .lcard:before{display:none}
@@ -405,7 +406,7 @@ body.klasik .lico{background:var(--star) center/contain no-repeat;border-radius:
 body.klasik .lt{font-weight:600;letter-spacing:.01em}
 body.klasik .lchip{background:rgba(201,162,39,.2);border:1px solid rgba(201,162,39,.5);color:#f4e9c4}
 body.klasik .lgo{color:var(--gold)}
-body.klasik .lbadge{background:var(--gold);color:#1a2340}
+body.klasik .lbadge{background:var(--gold);color:var(--ki)}
 body.klasik .homeb{color:var(--green-d)}
 body.klasik select.search{font-family:inherit;font-size:15px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
 body.klasik .mhead2 select.search{padding:4px 6px;font-size:14px}
@@ -414,15 +415,15 @@ body.klasik .node b{clip-path:var(--oct);border-radius:0;box-shadow:none!importa
 body.klasik .node.now b{width:90px;height:90px;color:#f4e9c4}
 body.klasik .num{clip-path:var(--oct);border-radius:0;width:40px;height:40px;background:var(--green);color:var(--card);font-size:12px;font-weight:600}
 /* halaman mushaf: bingkai iluminasi biru dan emas */
-body.klasik .mushaf.qcf{border-color:#9a7a14;border-radius:6px;background:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0 7px,rgba(201,162,39,.85) 7px 9px,rgba(0,0,0,0) 9px 16px),repeating-linear-gradient(-45deg,#14274d 0 7px,#c9a227 7px 9px,#14274d 9px 16px)}
+body.klasik .mushaf.qcf{border-color:#9a7a14;border-radius:6px;background:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0 7px,rgba(201,162,39,.85) 7px 9px,rgba(0,0,0,0) 9px 16px),repeating-linear-gradient(-45deg,var(--k1) 0 7px,#c9a227 7px 9px,var(--k1) 9px 16px)}
 body.klasik .mushaf.qcf .mhead{font-family:"Lora",Georgia,serif;font-weight:600}
-body.klasik .mushaf.qcf .mhead span{background:#fffdf6;border:1px solid #9a7a14;border-radius:4px;color:#14274d}
+body.klasik .mushaf.qcf .mhead span{background:#fffdf6;border:1px solid #9a7a14;border-radius:4px;color:var(--k1)}
 body.klasik .mushaf.qcf .mbody{border-radius:3px}
 /* Klasik + gelap: latar biru malam, warna utama menjadi emas */
 body.klasik.dark{--bg:#0f1a33;--card:#17254a;--ink:#efe8d2;--mute:#a3abbd;--line:#3b4a70;--green:#c9a227;--green-d:#e3c766;--green-l:#27345a;--gold-l:#4a3f1a;--red:#e0655c;--red-l:#4a2326;--qa:#9a7a14;--qb:#c9a227;--qc:#efe8d2;background:#070d1c}
-body.klasik.dark :is(.btn:not(.ghost):not(.red),.play,.mb.play,.mbig,.node.now b,.ranks .now i,.num){color:#14213d}
+body.klasik.dark :is(.btn:not(.ghost):not(.red),.play,.mb.play,.mbig,.node.now b,.ranks .now i,.num){color:var(--ki)}
 body.klasik.dark .btn:not(.ghost){--green-d:#e3c766}
-body.klasik.dark .mushaf{--ink:#1a2340;--mute:#6c7285;--line:#dccd9f;--green:#1e3a6e;--green-l:#e3e8f3;--green-d:#14274d;--gold-l:#f4e9c4;color:#1a2340}
+body.klasik.dark .mushaf{--ink:var(--ki);--mute:#6c7285;--line:#dccd9f;--green:var(--k2);--green-l:#e3e8f3;--green-d:var(--k1);--gold-l:#f4e9c4;color:var(--ki)}
 body.klasik.dark .card:not(.mhead2):not(.mplayer):not(.hero){outline-color:rgba(201,162,39,.22)}
 body.klasik.dark .lfoot.ok,body.klasik.dark .opt.good{background:#17382c}body.klasik.dark .ok .fbt{color:#8fd6b0}
 body.klasik.dark .badge.off{background:#1c2a4d;color:#77819a}
@@ -431,6 +432,12 @@ body.klasik.dark .badge.off{background:#1c2a4d;color:#77819a}
 @media (max-height:680px){.land{gap:7px}.land .qafi{width:46px;height:46px}.land .buddy{gap:8px}.land .bubble{padding:6px 28px 6px 10px;font-size:13px;line-height:1.35;margin-bottom:2px!important}.land .bubble .small{font-size:12px}
   .land .lcard{min-height:62px;padding:5px 12px;gap:10px}.land .lt{font-size:18px}.land .ld{font-size:12px;line-height:1.25;margin:0 0 3px}.land .lchip{font-size:11px;padding:2px 8px}.land .lico{width:38px;height:38px;font-size:20px}.land .lgo{font-size:26px}}
 @media (max-height:600px){.land .ld{display:none}.land .lt{margin-bottom:3px}.land .lcard{min-height:50px}}
+/* Klasik versi hijau tua dan emas (Profil > Tampilan > Warna): nuansa sampul mushaf klasik */
+body.klasik.hijau{font-family:"El Messiri","Lora",Georgia,serif;--k0:#05201a;--k1:#0b3d2e;--k2:#14573f;--k3:#082e22;--ki:#16271f;--mute:#667069;--green-l:#e1efe7;--sky:#2e7d5b}
+body.klasik.hijau.dark{--bg:#0a211a;--card:#123327;--line:#2f5546;--mute:#a3b5ab;--green-l:#1c4333;background:#03110c}
+body.klasik.hijau.dark .mushaf{--mute:#667069;--green-l:#e1efe7}
+body.klasik.hijau .mushaf.qcf .mhead{font-family:"El Messiri","Lora",Georgia,serif}
+body.klasik.hijau.dark .badge.off{background:#163a2c;color:#6f8a7d}
 </style>
 </head>
 <body>
@@ -459,7 +466,7 @@ const QUIZ = [
 const KEY = 'hafizku:v1';
 // Identitas pengembang untuk halaman "Tentang aplikasi". Yang dikosongkan tampil sebagai "Belum diisi".
 const DEV = { name: 'BagusAdam', contact: 'bmadam@gmail.com', site: '' };
-const APP_VERSION = '0.2 (pratinjau)';
+const APP_VERSION = '0.7 (pratinjau)';
 // Awal tiap juz [surah, ayat] dan jumlah ayat tiap surah. Keduanya dicocokkan dengan data mushaf alquran.cloud.
 const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -538,7 +545,7 @@ function cleanState(o) {
   if (QARI.some(q => q[0] === o.qari)) s.qari = o.qari; if ([.75, 1.25].includes(+o.mSpeed)) s.mSpeed = +o.mSpeed;
   if (o.plan && between(o.plan.j, 1, 30) && isDate(o.plan.by) && isDate(o.plan.from)) s.plan = { j: between(o.plan.j, 1, 30), by: o.plan.by, from: o.plan.from };
   if (typeof o.remind === 'string' && /^\d\d:\d\d$/.test(o.remind)) s.remind = o.remind; if (o.remindOn === true) s.remindOn = true;
-  if (o.dark === true) s.dark = true; if (o.theme === 'klasik') s.theme = 'klasik'; if ([1.15, 1.3].includes(+o.fs)) s.fs = +o.fs;
+  if (o.dark === true) s.dark = true; if (o.theme === 'ceria') s.theme = 'ceria'; if (o.tone === 'biru') s.tone = 'biru'; /* hijau adalah bawaan, tidak perlu disimpan */ /* Klasik adalah bawaan, jadi tidak perlu disimpan */ if ([1.15, 1.3].includes(+o.fs)) s.fs = +o.fs;
   let nm = 0; for (const k in o.miss || {}) { const r = o.miss[k], m = /^(\d{1,3}):(\d{1,3})$/.exec(k); if (m && nm < 300 && between(m[1], 1, 114) && between(m[2], 1, AYAT[m[1] - 1]) && r && isDate(r.d) && num(r.c)) { (s.miss = s.miss || {})[k] = { c: Math.min(99, num(r.c)), d: r.d }; nm++; } }
   for (const [id] of QUIZ) { const g = (o.quiz || {})[id]; if (g && typeof g === 'object') (s.quiz = s.quiz || {})[id] = { best: Math.min(10, num(g.best)), plays: num(g.plays) }; }
   return s; // tanda "audio tersimpan offline" sengaja tidak dibawa: itu keadaan perangkat asal, bukan kemajuan
@@ -1241,10 +1248,10 @@ function render() {
   if (V.tab === 'home' && !mem[S.cur] && !homeErr) loadSurah(S.cur).then(() => { save(); render(); }, e => { homeErr = e; render(); });
 }
 function renderOnboard() {
-  app.innerHTML = `<main style="display:flex;flex-direction:column;justify-content:center;min-height:100vh;gap:8px">
-    <div style="display:flex;justify-content:center">${qafi('cheer', 96, 'jump')}</div>
+  app.innerHTML = `<main style="display:flex;flex-direction:column;justify-content:center;min-height:var(--vh,100dvh);gap:8px">
+    <div style="display:flex;justify-content:center">${qafi('cheer', 84, 'jump')}</div>
     <h1 class="center">Teman Tahfidz</h1>
-    <p class="center mute">Assalamu'alaikum, aku <b>Qafi</b>! Kita hafal Al-Qur'an sedikit demi sedikit, setiap hari. Dengar, susun, sambung, lalu setor hafalanmu.</p>
+    <p class="center mute">${F("Assalamu'alaikum, aku <b>Qafi</b>! Kita hafal Al-Qur'an sedikit demi sedikit, setiap hari. Dengar, susun, sambung, lalu setor hafalanmu.", "Assalamu'alaikum. Teman menghafal Al-Qur'an sedikit demi sedikit, setiap hari.")}</p>
     <div class="card"><h3 style="margin-bottom:8px">Siapa namamu?</h3>
       <input class="search" style="margin:0" id="obname" data-i="obname" maxlength="24" placeholder="Nama panggilan" autocomplete="given-name" enterkeyhint="done" aria-label="Nama" value="${esc(V.obName !== undefined ? V.obName : curProfile().name === 'Saya' ? '' : curProfile().name)}"></div>
     <div class="card"><h3 style="margin-bottom:8px">Target harianmu</h3>
@@ -1413,7 +1420,7 @@ function reportText() {
 }
 // Tampilan: mode gelap dan ukuran huruf Arab. Dipasang ulang tiap kali layar digambar (murah, dan ikut berganti saat ganti profil).
 // Tema Klasik: ikon garis menggantikan emoji di tempat yang paling menonjol (halaman depan dan tombol beranda).
-const klasik = () => S.theme === 'klasik';
+const klasik = () => S.theme !== 'ceria'; // Klasik adalah tampilan bawaan; Ceria hanya bila dipilih di Profil
 const LINE = {
   pemula: 'M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13',
   kuis: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.3 9.2a2.8 2.8 0 1 1 4 2.5c-.8.5-1.3 1-1.3 2M12 17v.01',
@@ -1468,7 +1475,7 @@ function formalize(root) {
   for (let n = tw.nextNode(); n; n = tw.nextNode()) nodes.push(n);
   for (const n of nodes) {
     const par = n.parentElement;
-    if (!par || par.closest('script,style,textarea,pre,svg,.ar,.mushaf')) continue; // teks Arab, mushaf, dan isi laporan dibiarkan
+    if (!par || par.closest('script,style,textarea,pre,svg,.ar,.mushaf,.tr')) continue; // teks Arab, mushaf, terjemahan ayat (.tr), dan isi laporan tidak boleh diubah
     const w = formalWords(n.nodeValue); if (w !== n.nodeValue) n.nodeValue = w;
     if (par.closest('option')) continue; // pilihan daftar hanya bisa berisi teks
     let cur = n, m;
@@ -1480,8 +1487,8 @@ function formalize(root) {
   }
 }
 new MutationObserver(list => { if (klasik()) for (const mu of list) for (const nd of mu.addedNodes) formalize(nd.nodeType === 1 ? nd : nd.parentElement); }).observe(document.body, { childList: true, subtree: true });
-function applyLook() { document.body.classList.toggle('dark', !!S.dark); document.body.classList.toggle('klasik', klasik());
-  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = klasik() ? '#14274d' : '#14b8a6'; document.body.style.setProperty('--fs', [1.15, 1.3].includes(S.fs) ? S.fs : 1); }
+function applyLook() { document.body.classList.toggle('dark', !!S.dark); document.body.classList.toggle('klasik', klasik()); document.body.classList.toggle('hijau', klasik() && S.tone !== 'biru'); // hijau tua adalah warna bawaan
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = !klasik() ? '#14b8a6' : S.tone === 'biru' ? '#14274d' : '#0b3d2e'; document.body.style.setProperty('--fs', [1.15, 1.3].includes(S.fs) ? S.fs : 1); }
 function meExtras() {
   const pi = planInfo(), pj = V.pj || 30;
   return `<div class="card" id="plancard"><h3>Target hafalan</h3>
@@ -1500,7 +1507,8 @@ function meExtras() {
     <details><summary class="small" style="cursor:pointer;font-weight:600;color:var(--green-d)">Lihat isi laporan</summary><pre class="rep">${esc(reportText())}</pre></details>
     <button class="btn" style="margin-top:10px" data-a="report">Bagikan atau salin laporan</button></div>
   <div class="card" id="lookcard"><h3 style="margin-bottom:10px">Tampilan</h3>
-    <div class="seg" style="margin-bottom:8px"><button data-a="theme" data-v="ceria" class="${klasik() ? '' : 'on'}">Ceria</button><button data-a="theme" data-v="klasik" class="${klasik() ? 'on' : ''}">Klasik</button></div>
+    <div class="seg" style="margin-bottom:8px"><button data-a="theme" data-v="klasik" class="${klasik() ? 'on' : ''}">Klasik</button><button data-a="theme" data-v="ceria" class="${klasik() ? '' : 'on'}">Ceria</button></div>
+    ${klasik() ? `<div class="seg" style="margin-bottom:8px"><button data-a="tone" data-v="hijau" class="${S.tone === 'biru' ? '' : 'on'}">Hijau tua</button><button data-a="tone" data-v="biru" class="${S.tone === 'biru' ? 'on' : ''}">Biru tua</button></div>` : ''}
     <div class="seg"><button data-a="dark" data-v="0" class="${S.dark ? '' : 'on'}">☀️ Terang</button><button data-a="dark" data-v="1" class="${S.dark ? 'on' : ''}">🌙 Gelap</button></div>
     <p class="small mute" style="margin:12px 0 6px">Ukuran huruf Arab di latihan</p>
     <div class="seg">${[[1, 'Normal'], [1.15, 'Besar'], [1.3, 'Sangat besar']].map(([v, nm]) => `<button data-a="fs" data-v="${v}" class="${(S.fs || 1) === v ? 'on' : ''}">${nm}</button>`).join('')}</div>
@@ -2215,7 +2223,7 @@ const A = {
   goal: el => { S.goal = +el.dataset.v; save(); render(); },
   start: () => { // layar pembuka: nama wajib diisi, dan langsung menjadi nama profil ini
     const el = $('#obname'), nm = ((el ? el.value : V.obName) || '').trim().slice(0, 24).trim();
-    if (!nm) { toast('Isi namamu dulu, ya'); if (el) el.focus(); return; }
+    if (!nm) { toast(F('Isi namamu dulu, ya', 'Mohon isi nama Anda terlebih dahulu')); if (el) el.focus(); return; }
     const old = V.obOld;
     curProfile().name = nm; saveP(); delete V.obName; delete V.obOld; S.onboard = true; save();
     if (old) A.oldgo(); else render(); // yang sudah punya hafalan langsung dibawa ke kartu "Tandai hafalan lama"
@@ -2334,7 +2342,8 @@ const A = {
     try { await navigator.clipboard.writeText(text); toast('Laporan disalin. Tempel di pesan untuk guru.'); } catch (e) { toast('Tidak bisa menyalin. Buka "Lihat isi laporan" lalu salin manual.'); }
   },
   dark: el => { if (el.dataset.v === '1') S.dark = true; else delete S.dark; save(); render(); },
-  theme: el => { if (el.dataset.v === 'klasik') S.theme = 'klasik'; else delete S.theme; save(); render(); },
+  tone: el => { if (el.dataset.v === 'biru') S.tone = 'biru'; else delete S.tone; save(); render(); }, // warna tema Klasik
+  theme: el => { if (el.dataset.v === 'ceria') S.theme = 'ceria'; else delete S.theme; save(); render(); },
   fs: el => { const v = +el.dataset.v; if (v === 1) delete S.fs; else S.fs = v; save(); render(); },
   tpage: el => { V.tp = clampPg(+el.dataset.v); tasmiStart('page'); },  // setor ulang satu halaman dari jadwal murajaah
   rjuz: () => reviewJuz(V.rj || 30),
