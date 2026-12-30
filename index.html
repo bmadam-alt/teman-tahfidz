@@ -339,6 +339,15 @@ nav .qafi .qd{animation:none}
 .mushaf.qcf.tsm .tw.ok{background-image:linear-gradient(#c9f2df,#c9f2df)}
 .mushaf.qcf.tsm .tw.miss{background-image:linear-gradient(#ffc9c9,#ffc9c9 calc(100% - 4px),#e03131 calc(100% - 4px))}
 
+/* Sorotan kata saat setor hafalan. Kotak huruf Arab lebih tinggi daripada jarak antarbaris dan tingginya bisa berbeda
+   antarkata (tergantung fon di perangkat), jadi latar penuh tampak naik turun dan menimpa baris lain.
+   Sorotan digambar sebagai pita setinggi tetap di tengah baris, sama seperti di halaman mushaf. */
+:root{--swok:#d9f7ec}body.dark{--swok:#12453a}
+.sw.ok{background-color:var(--swok)}
+.ar .sw.ok,.ar .sw.miss{background-color:transparent;background-repeat:no-repeat;background-position:center 54%;background-size:100% 1.45em;border-radius:0}
+.ar .sw.ok{background-image:linear-gradient(var(--swok),var(--swok))}
+.ar .sw.miss{background-image:linear-gradient(var(--red-l),var(--red-l))}
+
 /* ================= Tema Klasik =================
    Pilihan di Profil > Tampilan. Biru tua dan emas, huruf serif, sudut lebih tegas, tanpa bayangan "tombol mainan".
    Ornamennya bintang delapan (rub el hizb) dan bingkai ganda ala iluminasi mushaf. Qafi tetap tampil, warnanya ikut tema.
