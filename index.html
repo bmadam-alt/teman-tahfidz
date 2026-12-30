@@ -187,7 +187,7 @@ select.search{appearance:auto;margin-bottom:10px}
 .homeb{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line);font-size:17px;display:grid;place-items:center}
 .homeb:active{transform:translateY(2px)}
 /* halaman depan: tiga kartu yang membagi rata sisa tinggi layar */
-.land{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 62px - 16px - 24px - env(safe-area-inset-bottom))}
+.land{display:flex;flex-direction:column;gap:12px;min-height:calc(var(--vh,100dvh) - 62px - 16px - 24px - env(safe-area-inset-bottom))}
 .lbadge{position:absolute;top:10px;right:12px;z-index:2;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#c92a2a;font-size:13px;font-weight:700;display:grid;place-items:center;padding:0 7px}
 button.ring{padding:0;flex:none}
 button.ring.on{outline:3px solid var(--green-l)}
@@ -459,7 +459,7 @@ const QUIZ = [
 const KEY = 'hafizku:v1';
 // Identitas pengembang untuk halaman "Tentang aplikasi". Yang dikosongkan tampil sebagai "Belum diisi".
 const DEV = { name: 'BagusAdam', contact: 'bmadam@gmail.com', site: '' };
-const APP_VERSION = '0.1 (pratinjau)';
+const APP_VERSION = '0.2 (pratinjau)';
 // Awal tiap juz [surah, ayat] dan jumlah ayat tiap surah. Keduanya dicocokkan dengan data mushaf alquran.cloud.
 const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -2201,6 +2201,14 @@ function goLesson() {
   let n = 0; const seek = () => { if (V.tab !== 'home' || V.home !== 'pemula' || L) return; const nd = $('.node.now') || $('[data-a="nextsurah"]'); if (nd) nd.scrollIntoView({ block: 'center', behavior: 'smooth' }); else if (++n < 20) setTimeout(seek, 250); }; // surahnya mungkin masih dimuat
   seek();
 }
+// Tinggi layar yang benar-benar terlihat, diukur langsung. Di sebagian ponsel (aplikasi terpasang, layar penuh sampai
+// ke tepi) satuan CSS 100dvh ikut menghitung area bilah sistem, sehingga halaman depan sedikit melebihi layar.
+function setVh() {
+  const vv = window.visualViewport, h = Math.min(innerHeight, document.documentElement.clientHeight || innerHeight, vv ? Math.round(vv.height * vv.scale) : innerHeight);
+  if (h > 200) document.documentElement.style.setProperty('--vh', h + 'px');
+}
+setVh(); addEventListener('resize', setVh); addEventListener('orientationchange', setVh);
+if (window.visualViewport) visualViewport.addEventListener('resize', setVh);
 const A = {
   about: el => { V.about = el.dataset.v !== '0'; render(); scrollTo(0, 0); },
   tab: el => { mPause(); V.about = false; if (V.tab === 'home' && el.dataset.v === 'home') V.home = null; /* ketuk Belajar saat sudah di Belajar = ke halaman depan */ V.tab = el.dataset.v; if (V.tab === 'home') homeErr = null; render(); scrollTo(0, 0); },
