@@ -84,6 +84,7 @@ nav button.on{color:var(--green-d);background:var(--green-l)} nav button.on em{f
 /* quests / badges */
 .quest{display:flex;align-items:center;gap:10px;padding:8px 0}
 .quest+.quest{border-top:1px solid var(--line)}
+.quest.qgo{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}.quest.qgo:active{opacity:.7}.qarr{font-size:20px;line-height:1;color:var(--green-d);margin-left:-2px}
 .quest .ico{font-size:22px;width:30px;text-align:center}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .badge{text-align:center;padding:12px 6px;border-radius:14px;background:var(--gold-l);font-size:12px;font-weight:700}
@@ -209,7 +210,7 @@ button.ring.on{outline:3px solid var(--green-l)}
 .lcard.kuis{background:linear-gradient(135deg,#c2255c,#e64980 45%,#f06595)}
 /* Halaman depan kini berisi empat kartu: dirapatkan supaya tetap muat satu layar */
 .land .lcard{min-height:76px}
-@media (max-height:700px){.land .lcard{min-height:70px;padding:6px 14px}.land .ld{margin:1px 0 4px;font-size:12.5px}.land .lt{font-size:19px}.land .lico{width:42px;height:42px;font-size:22px}}
+@media (max-height:820px){.land .lcard{min-height:70px;padding:6px 14px}.land .ld{margin:1px 0 4px;font-size:12.5px}.land .lt{font-size:19px}.land .lico{width:42px;height:42px;font-size:22px}}
 .opt.lat{font-size:16px;font-weight:700;padding:14px 8px}
 .seg button[disabled]{opacity:.5}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -232,7 +233,7 @@ button.ring.on{outline:3px solid var(--green-l)}
 .lchip{display:inline-block;font-size:12px;font-weight:600;background:rgba(255,255,255,.24);padding:3px 10px;border-radius:99px}
 .lgo{font-size:32px;line-height:1}
 /* layar pendek (HP kecil): semuanya dirapatkan supaya tetap muat tanpa menggulir */
-@media (max-height:700px){.land{gap:9px}.land .qafi{width:54px;height:54px}.land .bubble{padding:7px 12px;font-size:14px;margin-bottom:4px}.lcard{padding:9px 14px;min-height:88px;border-radius:20px}.lt{font-size:20px}.ld{font-size:13px;margin:2px 0 5px}.lico{width:48px;height:48px;font-size:25px;border-radius:15px}}
+@media (max-height:820px){.land{gap:9px}.land .qafi{width:54px;height:54px}.land .bubble{padding:7px 12px;font-size:14px;margin-bottom:4px}.lcard{padding:9px 14px;min-height:88px;border-radius:20px}.lt{font-size:20px}.ld{font-size:13px;margin:2px 0 5px}.lico{width:48px;height:48px;font-size:25px;border-radius:15px}}
 .backrow{display:flex;align-items:center;gap:10px;margin:-4px 0 12px;font-size:18px}
 .backb{width:38px;height:38px;flex:none;border-radius:50%;border:2px solid var(--line);background:var(--card);box-shadow:0 3px 0 var(--line);font-size:24px;line-height:1;display:grid;place-items:center;padding-bottom:3px}
 .prow{text-align:left;padding:4px 0}
@@ -389,7 +390,7 @@ body.klasik .hero,body.klasik .lcard{background:linear-gradient(135deg,#101d3d,#
 body.klasik .lcard{border-radius:8px;box-shadow:0 2px 8px rgba(12,22,48,.25);outline:1px solid rgba(201,162,39,.45);outline-offset:-6px}
 body.klasik .hero:after,body.klasik .lcard:after{border:0;border-radius:0;transform:none;background:var(--star) center/contain no-repeat;opacity:.16;right:-34px;top:-34px;width:128px;height:128px}
 body.klasik .lcard:before{display:none}
-@media (max-height:700px){body.klasik .land{gap:7px}} /* garis tepi tema ini sedikit lebih tebal; dirapatkan supaya tetap muat di HP kecil */
+@media (max-height:820px){body.klasik .land{gap:7px}} /* garis tepi tema ini sedikit lebih tebal; dirapatkan supaya tetap muat di HP kecil */
 body.klasik .card.hero{box-shadow:0 2px 8px rgba(12,22,48,.25)}
 body.klasik .lico{background:var(--star) center/contain no-repeat;border-radius:0;color:#e7cf7a}
 body.klasik .lt{font-weight:600;letter-spacing:.01em}
@@ -416,6 +417,11 @@ body.klasik.dark .mushaf{--ink:#1a2340;--mute:#6c7285;--line:#dccd9f;--green:#1e
 body.klasik.dark .card:not(.mhead2):not(.mplayer):not(.hero){outline-color:rgba(201,162,39,.22)}
 body.klasik.dark .lfoot.ok,body.klasik.dark .opt.good{background:#17382c}body.klasik.dark .ok .fbt{color:#8fd6b0}
 body.klasik.dark .badge.off{background:#1c2a4d;color:#77819a}
+/* Halaman depan di layar yang lebih pendek lagi (HP kecil, atau browser dengan bilah alamat): dirapatkan bertahap
+   supaya sapaan dan keempat kartu tetap muat tanpa menggulir. Di bawah 600px keterangan kartu disembunyikan. */
+@media (max-height:680px){.land{gap:7px}.land .qafi{width:46px;height:46px}.land .buddy{gap:8px}.land .bubble{padding:6px 28px 6px 10px;font-size:13px;line-height:1.35;margin-bottom:2px!important}.land .bubble .small{font-size:12px}
+  .land .lcard{min-height:62px;padding:5px 12px;gap:10px}.land .lt{font-size:18px}.land .ld{font-size:12px;line-height:1.25;margin:0 0 3px}.land .lchip{font-size:11px;padding:2px 8px}.land .lico{width:38px;height:38px;font-size:20px}.land .lgo{font-size:26px}}
+@media (max-height:600px){.land .ld{display:none}.land .lt{margin-bottom:3px}.land .lcard{min-height:50px}}
 </style>
 </head>
 <body>
@@ -638,9 +644,9 @@ function newBadges() {
 function quests() {
   const d = S.days[dkey()] || { xp: 0, lessons: 0, reviews: 0, perfect: 0 };
   return [
-    { ico: '🎯', name: `Raih ${S.goal} XP hari ini`, v: d.xp, max: S.goal },
-    { ico: '📗', name: 'Selesaikan 2 pelajaran', v: d.lessons, max: 2 },
-    { ico: '🔁', name: "Murajaah atau Tasmi' 1 sesi", v: d.reviews, max: 1 }, // sesi Murajaah, atau satu halaman Tasmi' yang minimal separuhnya cocok
+    { ico: '🎯', name: `Raih ${S.goal} XP hari ini`, v: d.xp, max: S.goal, go: 'xp' },
+    { ico: '📗', name: 'Selesaikan 2 pelajaran', v: d.lessons, max: 2, go: 'lesson' },
+    { ico: '🔁', name: "Murajaah atau Tasmi' 1 sesi", v: d.reviews, max: 1, go: 'review' }, // sesi Murajaah, atau satu halaman Tasmi' yang minimal separuhnya cocok
   ];
 }
 
@@ -1274,7 +1280,7 @@ function viewHome() {
     <div class="small" style="margin-top:6px;opacity:.9">${p.total ? `${p.done} dari ${p.total} pelajaran · ${memIn(n, 1, AYAT[n - 1])}/${AYAT[n - 1]} ayat hafal` : 'Memuat…'}</div>
     ${!sd ? '' : (S.offline || {})[n] ? '<div class="offnote">✓ Audio surah ini tersimpan untuk offline</div>' : dl && dl.n === n ? `<div class="offnote" id="dl">Menyimpan audio ${dl.done}/${dl.total}…</div>` : dl ? '' : `<button class="offbtn" data-a="offline">⬇ Simpan audio surah ini untuk offline</button>`}</div>
   <div class="card"><div class="row" style="margin-bottom:4px"><h3 class="grow">Misi hari ini</h3><span class="small mute">${qs.filter(q => q.v >= q.max).length}/${qs.length}</span></div>
-    ${qs.map(q => `<div class="quest"><span class="ico">${q.v >= q.max ? '✅' : q.ico}</span><div class="grow"><div class="small" style="font-weight:700">${q.name}</div><div class="bar gold" style="margin-top:4px"><i style="width:${Math.min(100, 100 * q.v / q.max)}%"></i></div></div><span class="small mute">${Math.min(q.v, q.max)}/${q.max}</span></div>`).join('')}</div>`;
+    ${qs.map(q => `<button class="quest qgo" data-a="quest" data-v="${q.go}"><span class="ico">${q.v >= q.max ? '✅' : q.ico}</span><div class="grow"><div class="small" style="font-weight:700">${q.name}</div><div class="bar gold" style="margin-top:4px"><i style="width:${Math.min(100, 100 * q.v / q.max)}%"></i></div></div><span class="small mute">${Math.min(q.v, q.max)}/${q.max}</span><span class="qarr" aria-hidden="true">›</span></button>`).join('')}</div>`;
   if (homeErr) return h + `<div class="card center"><p>Surah ini belum tersimpan di perangkat dan tidak bisa dimuat. Sambungkan internet sekali untuk membukanya.</p><button class="btn" data-a="retry">Coba lagi</button></div>`;
   if (!sd) return h + '<div class="spin"></div>';
   const off = [0, 44, 64, 44, 0, -44, -64, -44], t = dkey(); let pj = sd.ch[0][0].j;
@@ -2179,6 +2185,13 @@ function viewQuiz() {
 }
 
 /* ============ actions ============ */
+// Buka Ziyadah dan gulir ke pelajaran berikutnya (atau tombol "Surah berikutnya" bila surahnya sudah selesai).
+function goLesson() {
+  const there = V.tab === 'home' && V.home === 'pemula';
+  if (!there) { V.tab = 'home'; V.home = 'pemula'; render(); scrollTo(0, 0); }
+  let n = 0; const seek = () => { if (V.tab !== 'home' || V.home !== 'pemula' || L) return; const nd = $('.node.now') || $('[data-a="nextsurah"]'); if (nd) nd.scrollIntoView({ block: 'center', behavior: 'smooth' }); else if (++n < 20) setTimeout(seek, 250); }; // surahnya mungkin masih dimuat
+  seek();
+}
 const A = {
   about: el => { V.about = el.dataset.v !== '0'; render(); scrollTo(0, 0); },
   tab: el => { mPause(); V.about = false; if (V.tab === 'home' && el.dataset.v === 'home') V.home = null; /* ketuk Belajar saat sudah di Belajar = ke halaman depan */ V.tab = el.dataset.v; if (V.tab === 'home') homeErr = null; render(); scrollTo(0, 0); },
@@ -2197,10 +2210,10 @@ const A = {
   // Ada hafalan jatuh tempo → Murajaah. Kalau tidak → Ziyadah, digulir ke pelajaran berikutnya.
   todo: () => {
     if (dueList().length) { V.tab = 'review'; render(); scrollTo(0, 0); return; }
-    V.tab = 'home'; V.home = 'pemula'; render(); scrollTo(0, 0);
-    let n = 0; const seek = () => { if (V.tab !== 'home' || V.home !== 'pemula' || L) return; const nd = $('.node.now') || $('[data-a="nextsurah"]'); if (nd) nd.scrollIntoView({ block: 'center', behavior: 'smooth' }); else if (++n < 20) setTimeout(seek, 250); }; // surahnya mungkin masih dimuat
-    seek();
+    goLesson();
   },
+  // Misi hari ini: ketuk satu misi = ke tempat mengerjakannya.
+  quest: el => { const v = el.dataset.v; if (v === 'review') { V.tab = 'review'; render(); scrollTo(0, 0); } else if (v === 'lesson') goLesson(); else A.todo(); },
   open: el => { V.home = el.dataset.v; render(); scrollTo(0, 0); },      // dari halaman depan ke Pemula / Menengah / Murotal
   home: () => { mPause(); V.about = false; V.tab = 'home'; V.home = null; homeErr = null; render(); scrollTo(0, 0); }, // ke halaman depan, dari tab mana pun
   // Dari tengah pelajaran atau setoran: sesi dihentikan dulu. Pelajaran meminta konfirmasi karena kemajuan sesinya hilang.
