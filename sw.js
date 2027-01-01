@@ -1,23 +1,16 @@
 /* Service worker Teman Tahfidz: membuat aplikasi bisa dibuka dan dipakai tanpa internet. */
-const SHELL = 'shell-v3';           // naikkan versinya bila daftar ASSETS berubah
+const SHELL = 'shell-v4';           // naikkan versinya bila daftar ASSETS berubah
 const DATA = 'quran-data-v1';        // teks & terjemahan (tidak pernah berubah)
 const AUDIO = 'quran-audio-v1';      // diisi oleh halaman (lihat cacheAudio di index.html)
 const FONT = 'fonts-v1';
-const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png'];
-const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@400;500;600;700&display=swap';
+const ASSETS = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
+  // fon antarmuka disimpan bersama aplikasi (tidak lagi diambil dari Google Fonts)
+  'fonts/fonts.css', 'fonts/AmiriQuran-arabic.woff2', 'fonts/AmiriQuran-latin.woff2', 'fonts/ElMessiri-arabic.woff2', 'fonts/ElMessiri-latin.woff2', 'fonts/ElMessiri-latin-ext.woff2',
+  'fonts/Fredoka-latin.woff2', 'fonts/Fredoka-latin-ext.woff2', 'fonts/Lora-latin.woff2', 'fonts/Lora-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
     await (await caches.open(SHELL)).addAll(ASSETS);
-    // Font: usaha terbaik. Gagal di sini tidak boleh menggagalkan pemasangan.
-    try {
-      const c = await caches.open(FONT), r = await fetch(FONT_CSS);
-      if (r.ok) {
-        await c.put(FONT_CSS, r.clone());
-        const urls = [...(await r.text()).matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]);
-        await Promise.all(urls.map(u => fetch(u).then(f => f.ok && c.put(u, f)).catch(() => {})));
-      }
-    } catch (err) {}
     await self.skipWaiting();
   })());
 });
@@ -34,8 +27,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const u = new URL(req.url);
   if (u.origin === location.origin) e.respondWith(shell(req));
-  else if (u.hostname === 'api.alquran.cloud' || u.hostname === 'api.quran.com') e.respondWith(cacheFirst(req, DATA));
-  else if (u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com' || u.hostname === 'quran.com') e.respondWith(cacheFirst(req, FONT)); // quran.com = fon halaman mushaf
+  else if (u.hostname === 'api.alquran.cloud') e.respondWith(cacheFirst(req, DATA));
+  else if (u.hostname === 'api.quran.com') e.respondWith(weekly(req, DATA));
+  else if (u.hostname === 'quran.com') e.respondWith(cacheFirst(req, FONT)); // fon halaman mushaf
   // Kode Tilawa dan ONNX Runtime (alamat berversi, isinya tetap). Berkas model tidak ikut: Tilawa menyimpannya sendiri,
   // dan menyimpannya dua kali akan membuang ±42 MB.
   else if (u.hostname === 'cdn.jsdelivr.net' || (u.hostname === 'tilawa.dev' && u.pathname.includes('/runtime/'))) e.respondWith(cacheFirst(req, 'lib-v1'));
@@ -58,6 +52,21 @@ async function shell(req) {
   }
 }
 
+// Data dari api.quran.com (tata letak halaman dan waktu per kata): salinan diberi cap waktu. Yang berumur kurang dari 7 hari
+// dipakai langsung; yang lebih tua diunduh ulang dulu, karena ketentuan Quran Foundation membatasi penyimpanan 1 minggu.
+// Bila jaringan gagal, salinan lama tetap dipakai supaya aplikasi bisa dibuka tanpa internet.
+const WEEK = 7 * 864e5;
+async function weekly(req, name) {
+  const c = await caches.open(name), hit = await c.match(req.url);
+  if (hit && Date.now() - (+hit.headers.get('x-disimpan') || 0) < WEEK) return hit;
+  try {
+    const r = await fetch(req);
+    if (!r.ok) return hit || r;
+    const h = new Headers(r.headers); h.set('x-disimpan', String(Date.now()));
+    await c.put(req.url, new Response(await r.clone().blob(), { status: r.status, statusText: r.statusText, headers: h }));
+    return r;
+  } catch (err) { if (hit) return hit; throw err; }
+}
 async function cacheFirst(req, name) {
   const c = await caches.open(name), hit = await c.match(req.url);
   if (hit) return hit;

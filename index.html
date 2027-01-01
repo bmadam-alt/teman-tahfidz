@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Pagar pengaman: halaman hanya boleh memuat kode dan data dari alamat yang memang dipakai aplikasi ini.
      Bila kelak menambah sumber baru (API, fon, audio), alamatnya harus ditambahkan di sini. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://tilawa.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://quran.com; img-src 'self' data: blob:; media-src 'self' blob: https://everyayah.com; connect-src 'self' blob: data: https://api.alquran.cloud https://api.quran.com https://quran.com https://everyayah.com https://cdn.jsdelivr.net https://tilawa.dev https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://tilawa.dev; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://quran.com; img-src 'self' data: blob:; media-src 'self' blob: https://everyayah.com; connect-src 'self' blob: data: https://api.alquran.cloud https://api.quran.com https://quran.com https://everyayah.com https://cdn.jsdelivr.net https://tilawa.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="theme-color" content="#0b3d2e">
 <title>Teman Tahfidz — Hafal Al-Qur'an sedikit demi sedikit</title>
 <link rel="manifest" href="manifest.json">
@@ -14,9 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Teman Tahfidz">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --bg:#fff9ec; --card:#ffffff; --ink:#22313f; --mute:#7b8794; --line:#eadfca;
@@ -122,6 +120,16 @@ input.search{width:100%;padding:12px 14px;border-radius:12px;border:2px solid va
 /* Mode gelap: cukup mengganti warna dasar. Halaman mushaf sengaja tetap terang (fon tajwidnya berwarna tetap). */
 body.dark{--bg:#15202b;--card:#1e2c3a;--ink:#e7edf3;--mute:#93a4b5;--line:#33475b;--green-l:#143f3c;--green-d:#3fd0c0;--gold-l:#4a3b12;--red-l:#4d2328;background:#0d151c}
 body.dark .mushaf{--ink:#22313f;--mute:#7b8794;--line:#eadfca;--green-l:#d9f7f2;--green-d:#0d8f81;--gold-l:#fff3cc;color:#22313f}
+/* Mode gelap: halaman mushaf ikut gelap. Warnanya dibalik lalu ronanya diputar kembali, jadi hijau (cocok), merah (terlewat),
+   dan warna tajwid tetap dikenali; kejenuhan diturunkan sedikit supaya tidak menyilaukan. */
+body.dark .mushaf{filter:invert(1) hue-rotate(180deg) saturate(.8) brightness(.94)}
+/* Ketebalan huruf mushaf (lihat BOLD): isi halaman ditumpuk dengan salinannya yang digeser kurang dari satu piksel. */
+.mghost{position:fixed;z-index:6;pointer-events:none}
+.msheet{position:fixed;left:12px;right:12px;bottom:14px;z-index:20;margin:0;max-width:496px;margin-inline:auto;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#mpagebox{touch-action:pan-y pinch-zoom}body.zoomed #mpagebox{touch-action:auto}
+#mpage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{overflow-x:clip}
+body.tb1 .mushaf.qcf .mbody{filter:url(#tb1)}body.tb2 .mushaf.qcf .mbody{filter:url(#tb2)}body.tb3 .mushaf.qcf .mbody{filter:url(#tb3)}body.tb4 .mushaf.qcf .mbody{filter:url(#tb4)}
 body.dark .btn:not(.ghost){--green-d:#0d8f81}
 body.dark .toast{background:#000}
 body.dark .badge.off{background:#263442;color:#6f8192}
@@ -479,7 +487,7 @@ const QUIZ = [
 const KEY = 'hafizku:v1';
 // Identitas pengembang untuk halaman "Tentang aplikasi". Yang dikosongkan tampil sebagai "Belum diisi".
 const DEV = { name: 'BagusAdam', contact: 'bmadam@gmail.com', site: '' };
-const APP_VERSION = '1.6 (pratinjau)';
+const APP_VERSION = '1.9 (pratinjau)';
 // Awal tiap juz [surah, ayat] dan jumlah ayat tiap surah. Keduanya dicocokkan dengan data mushaf alquran.cloud.
 const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
@@ -559,7 +567,7 @@ function cleanState(o) {
   if (QARI.some(q => q[0] === o.qari)) s.qari = o.qari; if ([.75, 1.25].includes(+o.mSpeed)) s.mSpeed = +o.mSpeed;
   if (o.plan && between(o.plan.j, 1, 30) && isDate(o.plan.by) && isDate(o.plan.from)) s.plan = { j: between(o.plan.j, 1, 30), by: o.plan.by, from: o.plan.from };
   if (typeof o.remind === 'string' && /^\d\d:\d\d$/.test(o.remind)) s.remind = o.remind; if (o.remindOn === true) s.remindOn = true;
-  if (o.dark === true) s.dark = true; if (o.theme === 'ceria') s.theme = 'ceria'; /* Klasik adalah bawaan, jadi tidak perlu disimpan */ if ([1.15, 1.3].includes(+o.fs)) s.fs = +o.fs;
+  if (o.dark === true) s.dark = true; if (o.theme === 'ceria') s.theme = 'ceria'; /* Klasik adalah bawaan, jadi tidak perlu disimpan */ if ([1.15, 1.3].includes(+o.fs)) s.fs = +o.fs; if ([0, 1, 3, 4].includes(o.bold)) s.bold = o.bold;
   if ([5, 20].includes(+o.tikrar) || o.tikrar === 0) s.tikrar = +o.tikrar;
   if (isDate(o.lastBackup)) s.lastBackup = o.lastBackup;
   if (o.ujian && typeof o.ujian === 'object') s.ujian = { best: Math.min(100, num(o.ujian.best)), last: Math.min(100, num(o.ujian.last)), plays: num(o.ujian.plays), ...(isDate(o.ujian.d) ? { d: o.ujian.d } : {}) };
@@ -1228,7 +1236,7 @@ function dueList() {
   return out.sort((a, b) => a.due < b.due ? -1 : 1);
 }
 function render() {
-  applyLook(); setVh(); // tinggi layar diukur ulang tiap menggambar, kalau-kalau peristiwa "resize" terlewat
+  applyLook(); setVh(); syncWake(); if (!mHere()) mSheetClose(); // tinggi layar diukur ulang tiap menggambar, kalau-kalau peristiwa "resize" terlewat
   if (T) return renderTasmi();
   if (L) return renderLesson();
   if (!S.onboard) return renderOnboard();
@@ -1499,7 +1507,31 @@ function formalize(root) {
   }
 }
 new MutationObserver(list => { if (klasik()) for (const mu of list) for (const nd of mu.addedNodes) formalize(nd.nodeType === 1 ? nd : nd.parentElement); }).observe(document.body, { childList: true, subtree: true });
-function applyLook() { document.body.classList.toggle('dark', !!S.dark); document.body.classList.toggle('klasik', klasik()); document.body.classList.toggle('hijau', klasik()); // Klasik kini hanya punya satu warna: hijau tua
+/* Ketebalan huruf mushaf. Tiap tingkat adalah filter SVG: gambar isi halaman digeser sedikit (piksel) lalu dipadukan dengan
+   aslinya memakai mode "darken", sehingga goresan menebal tanpa mengubah warna tajwid maupun warna status kata
+   (hijau, merah, tersembunyi). 0 = normal, 1 sampai 4 = makin tebal. */
+const BOLD = [[], [[.35, 0]], [[.5, 0], [0, .4], [.5, .4]], [[.4, 0], [.8, 0], [0, .6], [.4, .6], [.8, .6], [.4, .3]], [[.55, 0], [1.1, 0], [0, .8], [.55, .8], [1.1, .8], [0, .4], [.55, .4], [1.1, .4]]];
+const boldLevel = () => [0, 1, 2, 3, 4].includes(S.bold) ? S.bold : 2;
+(function () {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true'); svg.style.position = 'absolute';
+  svg.innerHTML = BOLD.map((offs, lv) => { if (!lv) return ''; let h = '', prev = 'SourceGraphic'; offs.forEach(([x, y], i) => { h += `<feOffset in="SourceGraphic" dx="${x}" dy="${y}" result="o${i}"/><feBlend in="o${i}" in2="${prev}" mode="darken" result="b${i}"/>`; prev = 'b' + i; }); return `<filter id="tb${lv}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">${h}</filter>`; }).join('');
+  document.body.appendChild(svg);
+})();
+/* Layar tetap menyala selama setoran Tasmi', pelajaran, atau Murotal terbuka, supaya ponsel tidak meredup di tengah bacaan. */
+let wake = null, wakeBusy = false;
+async function syncWake() {
+  if (wakeBusy || !navigator.wakeLock) return;
+  const want = !!(T || L || mHere()) && document.visibilityState === 'visible';
+  wakeBusy = true;
+  try {
+    if (want && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+    else if (!want && wake) { const w = wake; wake = null; await w.release(); }
+  } catch (e) { wake = null; }
+  wakeBusy = false;
+}
+document.addEventListener('visibilitychange', syncWake);
+function applyLook() { document.body.classList.toggle('dark', !!S.dark); for (let i = 1; i <= 4; i++) document.body.classList.toggle('tb' + i, boldLevel() === i); document.body.classList.toggle('klasik', klasik()); document.body.classList.toggle('hijau', klasik()); // Klasik kini hanya punya satu warna: hijau tua
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = klasik() ? '#0b3d2e' : '#14b8a6'; document.body.style.setProperty('--fs', [1.15, 1.3].includes(S.fs) ? S.fs : 1); }
 /* Profil dibagi dua supaya tidak panjang: "Kemajuan" (apa yang sudah dicapai) dan "Pengaturan" (cara aplikasi bekerja).
    Yang jarang disentuh dilipat: grafik aktivitas di Kemajuan, dan pengaturan lanjutan di Pengaturan (V.fold). */
@@ -1537,7 +1569,9 @@ function meProgress() {
 function meSettings() {
   return `<div class="card" id="lookcard"><h3 style="margin-bottom:10px">Tampilan</h3>
     <div class="seg" style="margin-bottom:8px"><button data-a="theme" data-v="klasik" class="${klasik() ? 'on' : ''}">Klasik</button><button data-a="theme" data-v="ceria" class="${klasik() ? '' : 'on'}">Ceria</button></div>
-    <div class="seg"><button data-a="dark" data-v="0" class="${S.dark ? '' : 'on'}">☀️ Terang</button><button data-a="dark" data-v="1" class="${S.dark ? 'on' : ''}">🌙 Gelap</button></div></div>
+    <div class="seg"><button data-a="dark" data-v="0" class="${S.dark ? '' : 'on'}">☀️ Terang</button><button data-a="dark" data-v="1" class="${S.dark ? 'on' : ''}">🌙 Gelap</button></div>
+    <p class="small mute" style="margin:14px 0 6px">Ketebalan huruf mushaf (makin besar angkanya, makin tebal)</p>
+    <div class="seg">${[[0, 'Normal'], [1, '1'], [2, '2'], [3, '3'], [4, '4']].map(([v, nm]) => `<button data-a="bold" data-v="${v}" class="${boldLevel() === v ? 'on' : ''}" aria-pressed="${boldLevel() === v}">${nm}</button>`).join('')}</div></div>
   <div class="card"><h3 style="margin-bottom:10px">Target harian</h3><div class="seg">${[[15, 'Santai'], [30, 'Rutin'], [60, 'Serius']].map(([g, n]) => `<button data-a="goal" data-v="${g}" class="${S.goal === g ? 'on' : ''}">${n}<br><span class="small mute">${g} XP</span></button>`).join('')}</div>
     <p class="small mute" style="margin:14px 0 6px">Pengingat harian</p>
     <div class="row"><input class="search" style="margin:0;flex:1" type="time" value="${esc(S.remind || '18:00')}" data-i="remind" aria-label="Jam pengingat"><div class="seg" style="flex:2"><button data-a="remind" data-v="0" class="${S.remindOn ? '' : 'on'}">Mati</button><button data-a="remind" data-v="1" class="${S.remindOn ? 'on' : ''}">Nyala</button></div></div>
@@ -1610,7 +1644,7 @@ function viewAbout() {
     ${credit('Tata letak halaman mushaf dan waktu per kata', 'Quran.com API (Quran Foundation)')}
     ${credit('Fon halaman mushaf bertajwid', "King Fahd Glorious Qur'an Printing Complex")}
     ${credit('Pengenal bacaan', 'Tilawa (@tilawa/core) oleh yazinsai, dijalankan dengan ONNX Runtime Web (Microsoft)')}
-    ${credit('Fon antarmuka dan teks ayat', 'Fredoka dan Amiri Quran, lisensi SIL Open Font, melalui Google Fonts')}</div>
+    ${credit('Fon antarmuka dan teks ayat', 'Fredoka, El Messiri, Lora, dan Amiri Quran, lisensi SIL Open Font; berkasnya disimpan bersama aplikasi')}</div>
   <div class="card"><h3 style="margin-bottom:6px">Lisensi pihak ketiga</h3>
     <p class="small mute" style="margin:0 0 8px">Tilawa (kode dan model) dirilis dengan lisensi MIT, yang mensyaratkan teks berikut ikut disertakan.</p>
     <details><summary class="small" style="cursor:pointer;font-weight:600;color:var(--green-d)">Tampilkan lisensi MIT Tilawa</summary><pre class="lic">${esc(MIT_TILAWA)}</pre></details></div>
@@ -1717,6 +1751,30 @@ function tasmiApply(t, x, ok, extra) {
   document.querySelectorAll('#tpage [data-e]').forEach(el => { el.className = 'te' + (t.st[+el.dataset.e] === 'p' ? ' p' : ''); }); // nomor ayat muncul setelah ayatnya dibaca
   const stat = $('#tstat'); if (stat) stat.textContent = `Mendengarkan… ${t.ok} dari ${t.E.length} kata cocok`;
   if (lastOk && lastOk !== t.cursor) { t.cursor = lastOk; lastOk.scrollIntoView({ block: 'center', behavior: 'smooth' }); } // ikuti posisi bacaan
+  // Kata terakhir halaman sudah terbaca dan masih ada halaman berikutnya: pindah sendiri, tanpa menekan tombol selesai.
+  // Syarat separuh kata cocok mencegah pindah karena kata terakhir kebetulan terdengar di awal.
+  const n = t.E.length;
+  if (t.on && !t.prep && !t.ending && tasmiMore(t) && n && t.st[n - 1] === 'ok' && t.ok >= n * .5) tasmiAdvance(t);
+}
+// Masih ada halaman berikutnya dalam setoran ini (per surah atau daftar halaman)? Tasmi' bukti punya aturannya sendiri.
+const tasmiMore = t => !!t && !t.proof && !t.adv && t.pi < t.pages.length - 1;
+/* Lanjut ke halaman berikutnya tanpa berhenti di layar hasil. Halaman yang sedang dibaca disimpan seperti biasa
+   (nilai, XP, catatan kesalahan), dicatat di t.hist untuk ringkasan di akhir, lalu halaman berikutnya dibuka
+   dalam mode yang sama: mikrofon langsung mendengarkan lagi, atau mode disimak langsung siap ditandai. */
+async function tasmiAdvance(t) {
+  if (!tasmiMore(t) || t.done) return;
+  t.adv = true;
+  const man = !!t.manual, p = t.pages[t.pi];
+  if (man) { t.st = t.st.map(x => x === 'miss' ? 'miss' : 'ok'); t.ok = t.st.filter(x => x === 'ok').length; t.extra = 0; t.heard = true; }
+  else { t.ending = true; render(); await micEnd(); if (T !== t) return; }
+  tasmiFinish(t, true);
+  (t.hist = t.hist || []).push({ p, key: t.key, ok: t.ok, n: t.E.length, miss: t.st.filter(x => x === 'miss').length });
+  toast(`Halaman ${p} disimpan: ${t.ok} dari ${t.E.length} kata cocok. Lanjut ke halaman ${t.pages[t.pi + 1]}.`);
+  t.pi++; S.tPage = t.pages[t.pi]; save();
+  await tasmiLoad();
+  if (T !== t) return;
+  t.adv = false;
+  if (man) { t.manual = true; render(); scrollTo(0, 0); } else { scrollTo(0, 0); tasmiListen(); }
 }
 async function tasmiStop() {
   const t = T;
@@ -1725,7 +1783,7 @@ async function tasmiStop() {
   tasmiFinish(t);
 }
 // Menutup satu halaman setoran: dipakai baik oleh mikrofon maupun oleh mode disimak (penyimak menandai kata yang salah).
-function tasmiFinish(t) {
+function tasmiFinish(t, quiet) { // quiet: simpan saja tanpa menggambar layar hasil (dipakai saat lanjut halaman)
   const p = t.pages[t.pi];
   t.ending = t.on = false; t.done = true;
   t.key = t.s ? `s${t.s}:${p}` : `p${p}`; t.pg = { name: S.guru || '', v: 2, note: '' }; // paraf guru untuk setoran ini (hanya dipakai di mode disimak)
@@ -1746,7 +1804,7 @@ function tasmiFinish(t) {
     pr.got = pr.okPages.length; // halaman berbeda yang sudah lolos
     if (pr.got >= pr.need && !pr.marked) { pr.added = markOld(pr.parts); pr.marked = true; }
   }
-  save(); render();
+  save(); if (!quiet) render();
 }
 function renderTasmi() {
   const t = T, p = t.pages[t.pi], pg = pages[p];
@@ -1768,6 +1826,8 @@ function renderTasmi() {
       : `<div class="card" style="background:var(--red-l);margin:0 0 12px"><b>Belum lolos:</b> ${Math.round(100 * pr.pct)}% kata cocok, butuh ${Math.round(100 * PROOF_MIN)}%. ${esc(pr.label)} belum ditandai.${pr.need > 1 ? ` Halaman ini bisa diulang; yang sudah lolos ${pr.got} dari ${pr.need} halaman.` : ''}</div>`;
     const byAyah = {}; t.st.forEach((x, i) => { if (x === 'miss') byAyah[t.E[i].key] = (byAyah[t.E[i].key] || 0) + 1; });
     const missList = t.done && miss ? `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Kata terlewat</h3>${Object.entries(byAyah).map(([k, c]) => { const [s, a] = k.split(':'); return `<div class="quest"><div class="grow">${esc(NAMES[s - 1])} ayat ${a}</div><span class="small mute">${c} kata</span></div>`; }).join('')}</div>` : '';
+    // Ringkasan halaman-halaman yang sudah dilewati dalam setoran ini (lihat tasmiAdvance), tampil di layar hasil terakhir.
+    const hist = t.hist || [], histCard = t.done && hist.length ? `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">Halaman sebelumnya pada setoran ini</h3>${hist.map(h => `<div class="quest"><div class="grow">Halaman ${h.p}</div><span class="small mute">${h.ok} dari ${h.n} kata cocok${h.miss ? ` · ${h.miss} terlewat` : ''}</span></div>`).join('')}<div class="quest"><div class="grow"><b>Seluruhnya</b></div><span class="small"><b>${hist.reduce((s, h) => s + h.ok, t.ok)} dari ${hist.reduce((s, h) => s + h.n, n)} kata cocok</b></span></div></div>` : '';
     // Kata: data-w = urutannya; data-c = kata pertama ayat (pancingan). Tanda akhir ayat: data-e = kata terakhir ayat itu,
     // supaya nomor ayat ikut tersembunyi sampai ayatnya selesai dibaca.
     let lastTi = -1;
@@ -1778,11 +1838,14 @@ function renderTasmi() {
     };
     body = `${verdict}<p class="small mute" style="margin:0 0 10px">${info}</p>
       <div class="twrap"><div class="mushaf qcf tsm ${hide && !t.done ? 'hide' : ''}" id="tpage"><div class="mhead"><span>JUZ ${juzOf(fs, fn)}</span><span>${p}</span><span>${hs}. ${esc(NAMES[hs - 1])}</span></div><div class="mbody">${qcfBody(pg, p, fs, attr)}</div></div></div>
-      ${t.done ? '<p class="small mute center"><span class="sw ok">hijau</span> cocok · <span class="sw miss">merah</span> terlewat · tanpa warna: belum dibaca</p>' : ''}${t.done && man ? parafHtml(t) : ''}${tajwidLegend()}${missList}`;
+      ${t.done ? '<p class="small mute center"><span class="sw ok">hijau</span> cocok · <span class="sw miss">merah</span> terlewat · tanpa warna: belum dibaca</p>' : ''}${t.done && man ? parafHtml(t) : ''}${histCard}${tajwidLegend()}${missList}`;
     // bukti: lanjut ke halaman acak berikutnya hanya bila halaman ini lolos dan jumlah halamannya belum terpenuhi; murajaah juz: berhenti di akhir daftar
     const more = pr ? (pr.pass && !pr.marked && t.pi < t.pages.length - 1) : (t.pi < t.pages.length - 1 || (t.mode === 'page' && !t.fixed && p < 604));
-    foot = man && !t.done ? `<button class="btn" data-a="tmdone">Selesai, simpan penilaian</button><button class="linkbtn" data-a="tretry">Batal</button>`
-      : t.on ? (t.prep ? `<button class="btn ghost" data-a="tretry">Batal</button>` : t.ending ? `<button class="btn" disabled>Memeriksa…</button>` : `<button class="btn red" data-a="tstop">⏹ Selesai membaca</button>`)
+    const lanjut = tasmiMore(t), pNext = lanjut ? t.pages[t.pi + 1] : 0; // setoran masih berlanjut ke halaman berikutnya
+    foot = man && !t.done ? (lanjut ? `<button class="btn" data-a="tadv">Simpan, lanjut halaman ${pNext} ›</button><button class="btn ghost" style="margin-top:8px" data-a="tmdone">Selesai di halaman ini</button>` : `<button class="btn" data-a="tmdone">Selesai, simpan penilaian</button>`) + `<button class="linkbtn" data-a="tretry">Batal</button>`
+      : t.on ? (t.prep ? `<button class="btn ghost" data-a="tretry">Batal</button>` : t.ending ? `<button class="btn" disabled>${t.adv ? 'Menyimpan, lalu lanjut…' : 'Memeriksa…'}</button>`
+        : lanjut ? `<p class="small mute center" style="margin:0 0 8px">Pindah sendiri ke halaman ${pNext} saat kata terakhir halaman ini terbaca.</p><div class="row"><button class="btn red" data-a="tstop">⏹ Selesai</button><button class="btn" data-a="tadv">Halaman ${pNext} ›</button></div>`
+        : `<button class="btn red" data-a="tstop">⏹ Selesai membaca</button>`)
       : t.done && pr && pr.pass && more ? '<button class="btn" data-a="tnext">Halaman acak berikutnya</button>'
       : t.done && pr && pr.pass ? '<button class="btn" data-a="tquit">Selesai</button>'
       : t.done ? `<div class="row"><button class="btn ghost" data-a="tretry">Ulangi</button>${more ? '<button class="btn" data-a="tnext">Halaman berikutnya</button>' : '<button class="btn" data-a="tquit">Selesai</button>'}</div>`
@@ -1934,6 +1997,94 @@ function mFit() {
   el.style.zoom = V.mOpt ? byW : Math.max(.7 * byW, Math.min(byW, byH));
 }
 addEventListener('resize', () => { if (M && mHere()) mFit(); });
+/* ---------- Murotal: geser untuk pindah halaman, dan tekan lama ayat untuk terjemahan ----------
+   Halaman yang tampil di Murotal selalu halaman ayat yang sedang dipilih, jadi "pindah halaman" berarti memindahkan
+   ayat ke ayat pertama halaman sebelah (masih di surah yang sama; di ujung surah pindah ke surah tetangga).
+   Mushaf dibaca dari kanan ke kiri: geser ke kanan = halaman berikutnya. Ketukan pada kata tetap memutar dari ayat itu. */
+const mNoMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mZoomed = () => !!(window.visualViewport && visualViewport.scale > 1.15); // sedang diperbesar dengan cubitan: geseran dipakai untuk menggeser tampilan
+if (window.visualViewport) visualViewport.addEventListener('resize', () => document.body.classList.toggle('zoomed', mZoomed()));
+let mSw = null, mSwAt = 0;
+// Animasi luncur: halaman lama disalin sebagai bayangan yang meluncur keluar, isi baru meluncur masuk dari sisi sebaliknya.
+function mSlide(ghost, rect, dir, dx) {
+  const box = $('#mpagebox'); if (!box || !box.animate) return;
+  document.querySelectorAll('.mghost').forEach(g => g.remove());
+  const jarak = rect.width + 24, sisa = Math.max(0, 1 - Math.abs(dx) / jarak), opt = { duration: Math.max(110, Math.round(250 * sisa)), easing: 'cubic-bezier(.2,.7,.3,1)' };
+  const wrap = document.createElement('div'); wrap.className = 'mghost'; wrap.setAttribute('aria-hidden', 'true');
+  wrap.style.cssText = `left:${rect.left - dx}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`;
+  ghost.removeAttribute('id'); wrap.appendChild(ghost); document.body.appendChild(wrap);
+  const a = wrap.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${dir * jarak}px)` }], { ...opt, fill: 'forwards' });
+  const done = () => wrap.remove(); a.onfinish = done; a.oncancel = done; setTimeout(done, 700);
+  box.style.transform = ''; box.animate([{ transform: `translateX(${dx - dir * jarak}px)` }, { transform: 'none' }], opt);
+}
+function mTurn(dir, dx) {
+  if (!M || M.loading || M.err || !mHere()) return false;
+  const ay = mem[M.s].ay, p = dispPage(mAyah()), was = M.on;
+  let i = -1;
+  if (dir > 0) i = ay.findIndex(a => dispPage(a) > p);
+  else { const before = ay.map(dispPage).filter(q => q < p); if (before.length) { const q = Math.max(...before); i = ay.findIndex(a => dispPage(a) === q); } }
+  const old = mNoMotion() ? null : $('#mpage.qcf'), rect = old && old.getBoundingClientRect(), ghost = old && old.cloneNode(true);
+  if (i < 0) { // ujung surah: pindah ke surah tetangga (maju: dari awal; mundur: ke halaman terakhirnya)
+    const s = M.s + dir; if (s < 1 || s > 114) return false;
+    mOpen(s).then(() => {
+      if (!M || M.err || M.s !== s || !mHere()) return;
+      if (dir < 0) { const a2 = mem[s].ay, lp = dispPage(a2[a2.length - 1]); M.i = Math.max(0, a2.findIndex(a => dispPage(a) === lp)); mNeedPage(); mPaint(); }
+      if (was) mStart(M.i, dir > 0);
+    });
+    if (ghost) mSlide(ghost, rect, dir, dx || 0);
+    return true;
+  }
+  M.pre = false;
+  if (was) mStart(i, false); else { mClearWait(); M.i = i; M.left = mRep(); mNeedPage(); mPaint(); }
+  if (ghost) mSlide(ghost, rect, dir, dx || 0);
+  return true;
+}
+function mSnapBack() { const box = $('#mpagebox'); if (!box) return; const from = box.style.transform || 'none'; box.style.transform = ''; if (from !== 'none' && box.animate) box.animate([{ transform: from }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }); }
+document.addEventListener('touchstart', e => { mSw = e.touches.length === 1 && mHere() && !mZoomed() && e.target.closest('#mpagebox') ? { x: e.touches[0].clientX, y: e.touches[0].clientY, lock: null, dx: 0 } : null; }, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (!mSw || e.touches.length !== 1 || !mHere()) return;
+  const dx = e.touches[0].clientX - mSw.x, dy = e.touches[0].clientY - mSw.y;
+  if (mSw.lock === null) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; mSw.lock = Math.abs(dx) > Math.abs(dy) * 1.3 ? 'x' : 'y'; }
+  if (mSw.lock !== 'x' || mNoMotion()) return;
+  const box = $('#mpagebox'); if (!box) return;
+  mSw.dx = dx; box.style.transform = `translateX(${dx}px)`;
+}, { passive: true });
+function mSwipeEnd(e, cancelled) {
+  const s = mSw; mSw = null; if (!s || !mHere()) return;
+  const t = e.changedTouches && e.changedTouches[0], dx = t ? t.clientX - s.x : 0, dy = t ? t.clientY - s.y : 0;
+  if (Math.abs(dx) > 10) mSwAt = Date.now();   // ketukan sisa dari gerakan ini tidak memutar ayat
+  const ok = !cancelled && s.lock !== 'y' && Math.abs(dx) >= 70 && (s.lock === 'x' || Math.abs(dy) <= Math.abs(dx) * .6);
+  if (!ok || !mTurn(dx > 0 ? 1 : -1, s.dx)) mSnapBack();
+}
+document.addEventListener('touchend', e => mSwipeEnd(e, false), { passive: true });
+document.addEventListener('touchcancel', e => mSwipeEnd(e, true), { passive: true });
+// Tekan lama sebuah ayat di halaman Murotal: tampilkan terjemahannya (sudah termuat bersama surahnya, tanpa internet).
+let mLp = null, mLpHold = false;
+const mLpCancel = () => { if (mLp) { clearTimeout(mLp.t); mLp = null; } };
+document.addEventListener('pointerdown', e => {
+  mLpHold = false; mLpCancel();
+  const w = mHere() && e.target.closest && e.target.closest('#mpage .mw'); if (!w || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  mLp = { x: e.clientX, y: e.clientY, t: setTimeout(() => { mLp = null; mLpHold = true; mSheet(w.dataset.v); }, 480) };
+});
+document.addEventListener('pointermove', e => { if (mLp && Math.hypot(e.clientX - mLp.x, e.clientY - mLp.y) > 10) mLpCancel(); });
+['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, mLpCancel));
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#mpage')) e.preventDefault(); });
+function mSheetClose() { document.querySelectorAll('.msheet').forEach(x => x.remove()); }
+async function mSheet(key) {
+  const [s, n] = String(key).split(':').map(Number); if (!(s >= 1 && s <= 114 && n >= 1 && n <= AYAT[s - 1])) return;
+  try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+  mSheetClose();
+  const el = document.createElement('div'); el.className = 'msheet card'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `Terjemahan ${NAMES[s - 1]} ayat ${n}`);
+  const fill = () => {
+    const a = mem[s] && mem[s].ay[n - 1], bisa = M && s === M.s;
+    // kelas "tr" membuat teks terjemahan tidak disentuh oleh penyesuaian kata tampilan Klasik
+    el.innerHTML = `<div class="row"><b class="grow">${esc(NAMES[s - 1])} ayat ${n}</b><button class="x" data-a="msclose" aria-label="Tutup terjemahan">✕</button></div>
+      <div class="tr" style="text-align:left;margin:8px 0 0;max-height:34vh;overflow-y:auto">${a ? esc(a.t) : 'Memuat terjemahan…'}</div>
+      ${bisa ? `<button class="btn ghost" style="margin-top:10px" data-a="msplay" data-v="${s}:${n}">Putar dari ayat ini</button>` : ''}`;
+  };
+  fill(); document.body.appendChild(el);
+  if (!mem[s]) { try { await loadSurah(s); } catch (e) {} if (el.isConnected) { if (mem[s]) fill(); else el.querySelector('.tr').textContent = 'Terjemahan tidak bisa dimuat. Periksa koneksi internet.'; } }
+}
 function mPaint() { // perbarui pemutar; halaman hanya digambar ulang bila ayatnya pindah halaman
   const box = $('#mpagebox'); if (!box || !M || M.loading || M.err || !mHere()) { if (mHere()) render(); return; }
   const a = mAyah(), p = dispPage(a), el = $('#mpage'), key = a.s + ':' + a.n, stat = $('#mstat'), pb = $('#mplay');
@@ -2405,9 +2556,14 @@ const A = {
   mprev: () => M && !M.loading && !M.err && mStep(-1),
   mnext: () => M && !M.loading && !M.err && mStep(1),
   mword: el => { // ketuk kata di halaman: putar dari ayat itu (hanya ayat milik surah yang sedang dibuka)
+    if (mLpHold) { mLpHold = false; return; }          // ketukan penutup dari tekan lama
+    if (Date.now() - mSwAt < 500 || mZoomed()) return;  // sisa gerakan geser, atau layar sedang diperbesar
+    if (document.querySelector('.msheet')) return mSheetClose(); // terjemahan terbuka: ketukan di halaman menutupnya
     if (!M || M.loading || M.err) return;
     const [s, a] = el.dataset.v.split(':').map(Number); if (s === M.s && mem[s].ay[a - 1]) mStart(a - 1, false);
   },
+  msclose: () => mSheetClose(),
+  msplay: el => { const [s, n] = el.dataset.v.split(':').map(Number); mSheetClose(); if (M && !M.loading && !M.err && s === M.s && mem[s].ay[n - 1]) mStart(n - 1, false); },
   mcont: el => { S.mCont = el.dataset.v === '1'; save(); render(); },
   mspeed: el => { const v = +el.dataset.v; if (v === 1) delete S.mSpeed; else S.mSpeed = v; player.defaultPlaybackRate = player.playbackRate = mSpeed(); save(); render(); },
   mloop: el => { const v = +el.dataset.v; if (v) S.mLoop = v; else delete S.mLoop; if (M) M.loopLeft = mLoop(); save(); render(); },
@@ -2420,12 +2576,14 @@ const A = {
   tpg: el => { V.tp = clampPg((V.tp || 1) + +el.dataset.v); render(); },
   tlisten: () => tasmiListen(),
   tstop: () => tasmiStop(),
+  tadv: () => { if (T && !T.done) tasmiAdvance(T); },
   parafv: el => { if (T && T.pg) { T.pg.v = Math.max(0, Math.min(2, +el.dataset.v || 0)); render(); } },
   paraf: () => {
     if (!T || !T.key || !S.setor || !S.setor[T.key]) return;
     const nm = (($('[data-i="pgname"]') || {}).value || T.pg.name || '').trim().slice(0, 24), note = (($('[data-i="pgnote"]') || {}).value || '').trim().slice(0, 80);
     if (!nm) { toast(F('Isi nama guru atau penyimak dulu', 'Mohon isi nama guru atau penyimak')); const el = $('[data-i="pgname"]'); if (el) el.focus(); return; }
-    Object.assign(S.setor[T.key], { g: nm, gv: T.pg.v, ...(note ? { gn: note } : {}) }); if (!note) delete S.setor[T.key].gn;
+    // paraf berlaku untuk halaman ini dan halaman-halaman sebelumnya pada setoran yang sama
+    for (const k of [T.key, ...(T.hist || []).map(h => h.key)]) { const r = S.setor[k]; if (!r) continue; Object.assign(r, { g: nm, gv: T.pg.v, ...(note ? { gn: note } : {}) }); if (!note) delete r.gn; }
     S.guru = nm; T.pg.name = nm; T.pg.note = note; save(); render(); toast('Paraf disimpan');
   },
   parafedit: () => { if (T && T.key && S.setor && S.setor[T.key]) { const r = S.setor[T.key]; T.pg = { name: r.g || '', v: r.gv === undefined ? 2 : r.gv, note: r.gn || '' }; delete r.g; delete r.gv; delete r.gn; save(); render(); } },
@@ -2511,6 +2669,7 @@ const A = {
   ptab: el => { V.ptab = el.dataset.v === 'atur' ? 'atur' : 'maju'; render(); scrollTo(0, 0); },  // Profil: Kemajuan atau Pengaturan
   fold: el => { const k = el.dataset.v; V.fold = V.fold || {}; V.fold[k] = !V.fold[k]; render(); }, // buka-tutup kartu lipat
   dark: el => { if (el.dataset.v === '1') S.dark = true; else delete S.dark; save(); render(); },
+  bold: el => { const v = +el.dataset.v; if ([0, 1, 3, 4].includes(v)) S.bold = v; else delete S.bold; save(); const y = scrollY; render(); scrollTo(0, y); }, // tingkat 2 adalah bawaan, jadi tidak disimpan
 
   theme: el => { if (el.dataset.v === 'ceria') S.theme = 'ceria'; else delete S.theme; save(); render(); },
   fs: el => { const v = +el.dataset.v; if (v === 1) delete S.fs; else S.fs = v; save(); render(); },
